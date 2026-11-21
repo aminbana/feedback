@@ -1,9 +1,10 @@
 # One generation only: produces the shared step 1 that other runs load as a preset.
+# Use with the generic task config: --task lcbpro --run steps1
 run_path: "{num_steps}/{conversation}/{seed}"   # template; omit for this default
 
 seed: 0                     # repetition id (does not seed any RNG)
 num_steps: 1                # max generations, including the first
-conversation: history       # irrelevant for a single step (both styles share the first prompt)
+conversation: none          # no conversation style: single step only (history and fresh share step 1)
 history_max_chars: 400000
 preset: null
 runs_root: runs             # relative to the repo root

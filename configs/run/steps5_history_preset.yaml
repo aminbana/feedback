@@ -1,6 +1,7 @@
 # Like steps5_history, but step 1 (code + evaluation) is copied from a preset run, so all feedback
 # types share the same first attempt and diverge from step 2. The preset is a literal path:
-# override it per problem/seed, e.g. run.preset=runs/lcbpro/easy/7/detailed/base/qwen3.8-27b-medium/1/history/0
+# override it per problem/seed. Presets come from: --task lcbpro --run steps1 (task.index=7 run.seed=0 ...),
+# e.g. run.preset=runs/lcbpro/easy/7/none/base/qwen3.8-27b-medium/1/none/0
 # Its own folder name keeps these runs apart from runs that generate step 1 themselves.
 run_path: "{num_steps}/{conversation}_preset/{seed}"
 
@@ -8,5 +9,5 @@ seed: 0
 num_steps: 5
 conversation: history
 history_max_chars: 400000
-preset: runs/lcbpro/easy/0/detailed/base/qwen3.8-27b-medium/1/history/0
+preset: runs/lcbpro/easy/0/none/base/qwen3.8-27b-medium/1/none/0
 runs_root: runs

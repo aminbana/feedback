@@ -190,8 +190,17 @@ class SelfReflectionFeedback(Feedback):
         return FeedbackOut(self.P.SELF_REFLECTION)
 
 
+class NoFeedback(Feedback):
+    """No feedback type: only for single-step runs (num_steps: 1), e.g. generating shared presets.
+    The config loader rejects it for num_steps > 1, so build() is never reached."""
+    name = "none"
+
+    def build(self, code, result, timeout):
+        raise RuntimeError("feedback type 'none' cannot build feedback (it requires num_steps: 1)")
+
+
 FEEDBACKS: dict[str, type[Feedback]] = {c.name: c for c in (
-    DetailedFeedback, CompactFeedback, AggregateFeedback, LLMEvaluatorFeedback, SelfReflectionFeedback)}
+    DetailedFeedback, CompactFeedback, AggregateFeedback, LLMEvaluatorFeedback, SelfReflectionFeedback, NoFeedback)}
 
 
 def get_feedback_class(name: str) -> type[Feedback]:

@@ -43,7 +43,8 @@ experiment folder. Any number can run in parallel, e.g. ~6 per vLLM server with
 |---|---|
 | `configs/model/*.yaml` | served model, host/port, `timeout_s` per LLM call (3600), chat-template kwargs (reasoning effort), sampling, vLLM serve args |
 | `configs/task/lcbpro_<feedback>.yaml` | one per feedback type: difficulty, index, feedback type, `prompt_template`, `run_timeout_s` (7200), feedback parameters, judging parameters |
-| `configs/run/*.yaml` | `seed` (repetition id only; seeds nothing), `num_steps` (max generations **including** the first), `conversation` (history / fresh), `history_max_chars`, `preset` |
+| `configs/task/lcbpro.yaml` | generic, no feedback type (`feedback: none`): only for single-step runs such as preset generation; rejected with `num_steps > 1` |
+| `configs/run/*.yaml` | `seed` (repetition id only; seeds nothing), `num_steps` (max generations **including** the first), `conversation` (history / fresh; `none` for single-step runs only), `history_max_chars`, `preset` |
 
 Results go to `runs/<task_path>/<model_path>/<run_path>`. Each `*_path` is a template filled from
 its own config after overrides, so sweeping `task.index` never overwrites another run:
@@ -98,7 +99,7 @@ On a compile error, detailed and compact show the compiler output and aggregate 
 
 **Presets.** These share step 1 across feedback types:
 
-1. Run with `--run steps1` to make one generation.
+1. Make one generation with the generic task: `--task lcbpro --run steps1`. It lands in `runs/lcbpro/<difficulty>/<index>/none/base/<model>/1/none/<seed>`; feedback type and conversation style are both `none`.
 2. Run the feedback types with `--run steps5_history_preset run.preset=<that experiment folder>`.
 
 Step 1's code and evaluation are copied, not re-generated. Program outputs are not stored, so the

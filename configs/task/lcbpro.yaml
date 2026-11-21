@@ -1,0 +1,16 @@
+# LiveCodeBench Pro -- generic: no feedback type. Only for single-step runs (--run steps1), e.g. to
+# generate the shared step 1 that the feedback runs load as a preset (run.preset=<experiment dir>).
+# Judging settings (tl_factor, ...) should match the feedback runs that will reuse this evaluation.
+task_path: "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"   # feedback_tag = "none"
+
+task: lcbpro
+difficulty: easy        # easy | medium | hard
+index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
+feedback: none          # no feedback type (also the default if omitted): requires num_steps: 1
+prompt_template: base   # prompts/<template>/lcbpro.py
+run_timeout_s: 7200     # wall-clock budget of the whole run (LLM call + judging); exceeded -> failure
+
+# judging
+tl_factor: 1.0          # multiplies the Codeforces time limit when judging
+judge_workers: 4        # tests executed in parallel within this run
+sandbox: noroot         # rlimits + Landlock + seccomp, no root needed

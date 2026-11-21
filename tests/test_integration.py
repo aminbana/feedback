@@ -39,8 +39,9 @@ def test_judge_verdicts(tmp_path):
 
 
 def run(tmp_path, fake, feedback, run_cfg="steps5_history", extra=()):
+    """feedback=None -> the generic task config (no feedback type, used to generate presets)"""
     ov = [f"model.port={fake.port}", f"run.runs_root={tmp_path}/runs", *extra]
-    return resolve("qwen3.8-27b-medium", f"lcbpro_{feedback}", run_cfg, ov)
+    return resolve("qwen3.8-27b-medium", f"lcbpro_{feedback}" if feedback else "lcbpro", run_cfg, ov)
 
 
 @pytest.mark.parametrize("feedback", ["detailed", "compact", "aggregate", "llm_evaluator", "self_reflection"])
@@ -149,7 +150,7 @@ def test_llm_evaluator_review_reused_on_retry(tmp_path, fake_llm):
 
 def test_preset_without_code_retries_step1(tmp_path, fake_llm):
     fake_llm.script = ["no code in the preset"]
-    pre = run(tmp_path, fake_llm, "detailed", "steps1")
+    pre = run(tmp_path, fake_llm, None, "steps1")
     assert Runner(pre).run() == 0 and (pre.exp_dir / "done.txt").exists()
     fake_llm.script = [answer(GOOD_1983A)]
     cfgs = run(tmp_path, fake_llm, "aggregate", "steps5_history_preset", [f"run.preset={pre.exp_dir}"])
@@ -173,8 +174,10 @@ def test_preset_requires_done(tmp_path, fake_llm):
 
 def test_preset_reuses_step1(tmp_path, fake_llm):
     fake_llm.script = [answer(BAD_1983A)]
-    pre = run(tmp_path, fake_llm, "detailed", "steps1")
+    pre = run(tmp_path, fake_llm, None, "steps1")         # generic task: --task lcbpro --run steps1
+    assert str(pre.exp_dir).endswith("lcbpro/easy/0/none/base/qwen3.8-27b-medium/1/none/0")
     assert Runner(pre).run() == 0 and not (pre.exp_dir / "step_01" / "feedback.txt").exists()
+    assert "finish_reason: budget_exhausted" in (pre.exp_dir / "done.txt").read_text()
     fake_llm.script = [answer(GOOD_1983A)]
     cfgs = run(tmp_path, fake_llm, "compact", "steps5_history_preset", [f"run.preset={pre.exp_dir}"])
     assert Runner(cfgs).run() == 0

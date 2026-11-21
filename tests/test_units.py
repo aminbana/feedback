@@ -39,6 +39,21 @@ def test_default_model_path_and_unknown_key():
         resolve("qwen3.8-27b-medium", "lcbpro_aggregate", "steps5_fresh", ["run.num_step=3"])
 
 
+def test_generic_task_for_presets():
+    c = resolve("qwen3.8-27b-medium", "lcbpro", "steps1", ["task.index=7", "run.seed=2"])
+    assert c.task["feedback"] == "none" and c.task_path == "lcbpro/easy/7/none/base" and c.run_path == "1/none/2"
+    assert c.run["conversation"] == "none"
+    assert str(c.exp_dir).endswith("runs/lcbpro/easy/7/none/base/qwen3.8-27b-medium/1/none/2")
+    with pytest.raises(ValueError, match="conversation: none"):
+        resolve("qwen3.8-27b-medium", "lcbpro_detailed", "steps5_history", ["run.conversation=none"])
+    with pytest.raises(ValueError, match="conversation: none"):
+        resolve("qwen3.8-27b-medium", "lcbpro_detailed", "steps1", ["run.num_steps=3"])
+    with pytest.raises(ValueError, match="num_steps: 1"):
+        resolve("qwen3.8-27b-medium", "lcbpro", "steps5_history")
+    with pytest.raises(ValueError, match="num_steps: 1"):
+        resolve("qwen3.8-27b-medium", "lcbpro_detailed", "steps5_history", ["task.feedback=null"])
+
+
 def test_evaluator_config():
     c = resolve("qwen3.8-27b-medium", "lcbpro_llm_evaluator", "steps5_history", ["model.port=8004"])
     assert c.evaluator["port"] == 8004            # defaults to the agent's (overridden) model

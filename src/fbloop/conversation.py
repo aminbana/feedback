@@ -5,6 +5,7 @@ history: [user: initial, assistant: answer_1, user: feedback_1, ..., assistant: 
          Answers are final outputs only (no reasoning). If the total exceeds `history_max_chars`, keep
          round 1 + its feedback and as many of the latest rounds as fit (the latest is always kept).
 fresh:   [user: initial + previous code + its feedback], nothing else.
+none:    single-step runs only (num_steps: 1), e.g. preset generation: step 1 is shared by all styles.
 Rounds are only the steps that produced code; no-code steps are left out (the loop retries them).
 """
 from __future__ import annotations
@@ -37,6 +38,8 @@ def build_messages(P: ModuleType, style: str, feedback_type: str, initial: str, 
         content = P.FRESH.format(initial=initial, code=last.code, feedback=last.feedback, revise=revise)
         return msgs + [{"role": "user", "content": content}], {"rounds_shown": [last.step]}
 
+    if style == "none":
+        raise ValueError("conversation 'none' has no step 2 (it requires num_steps: 1)")
     if style != "history":
         raise ValueError(f"unknown conversation style {style!r}")
 

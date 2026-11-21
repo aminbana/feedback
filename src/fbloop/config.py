@@ -32,7 +32,7 @@ MODEL_DEFAULTS = {
 TASK_DEFAULTS = {
     "task_path": None,
     "task": None,
-    "feedback": None,
+    "feedback": None,                  # detailed / compact / aggregate / llm_evaluator / self_reflection; none (or omitted) = single-step runs only
     "prompt_template": "base",
     "evaluator_model": None,           # llm_evaluator only: a model config name/path; null = the agent's model
     "run_timeout_s": 7200,             # wall-clock budget of the whole run
@@ -41,7 +41,7 @@ RUN_DEFAULTS = {
     "run_path": None,
     "seed": 0,                         # repetition id only (does not seed anything)
     "num_steps": 5,                    # max generations, including the first
-    "conversation": "history",         # history | fresh
+    "conversation": "history",         # history | fresh | none (single-step runs only)
     "history_max_chars": 400_000,      # history mode: drop middle rounds beyond this many characters
     "preset": None,                    # literal path of an experiment dir whose step 1 is reused
     "runs_root": "runs",
@@ -154,9 +154,9 @@ def resolve(model_ref: str, task_ref: str, run_ref: str, overrides: list[str] | 
 
     task_src = config_file("task", task_ref)
     task_yaml = deep_merge(load_yaml(task_src), ov["task"])
-    for k in ("task", "feedback"):
-        if not task_yaml.get(k):
-            raise KeyError(f"task config {task_src} must set {k!r}")
+    if not task_yaml.get("task"):
+        raise KeyError(f"task config {task_src} must set 'task'")
+    task_yaml["feedback"] = task_yaml.get("feedback") or "none"      # no feedback type: single-step runs only
     task_cls = get_task_class(task_yaml["task"])
     fb_cls = get_feedback_class(task_yaml["feedback"])
     allowed = set(TASK_DEFAULTS) | set(task_cls.DEFAULTS) | {k for c in FEEDBACKS.values() for k in c.DEFAULTS}
@@ -184,10 +184,16 @@ def resolve(model_ref: str, task_ref: str, run_ref: str, overrides: list[str] | 
     run_yaml = deep_merge(load_yaml(run_src), ov["run"])
     check_keys(f"run config {run_src} (+ overrides)", run_yaml, set(RUN_DEFAULTS))
     run = deep_merge(RUN_DEFAULTS, run_yaml)
-    if run["conversation"] not in ("history", "fresh"):
-        raise ValueError(f"run.conversation must be history or fresh, got {run['conversation']!r}")
+    if run["conversation"] not in ("history", "fresh", "none"):
+        raise ValueError(f"run.conversation must be history, fresh or none, got {run['conversation']!r}")
+    if run["conversation"] == "none" and int(run["num_steps"]) != 1:
+        raise ValueError(f"run config {run_src} has conversation: none, which only works with num_steps: 1 "
+                         f"(got {run['num_steps']}); use history or fresh for longer runs")
     if int(run["num_steps"]) < 1:
         raise ValueError("run.num_steps must be >= 1")
+    if fb_cls.name == "none" and int(run["num_steps"]) != 1:
+        raise ValueError(f"task config {task_src} has no feedback type, so it only works with num_steps: 1 "
+                         f"(got {run['num_steps']}); pick a feedback type for longer runs")
     run_path = fill(run.get("run_path") or "{num_steps}/{conversation}/{seed}", scalars(run), "run_path")
 
     sources = {"model": str(model_src), "task": str(task_src), "run": str(run_src), "overrides": list(overrides or [])}
