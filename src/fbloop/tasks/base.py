@@ -2,7 +2,7 @@
 an LLM answer, and evaluates it. Test-based tasks return an EvalResult that the execution-feedback
 types (detailed / compact / aggregate) can render.
 
-To add a task: subclass Task, register it in fbloop/tasks/__init__.py, add prompts/<template>/<name>.py
+To add a task: subclass Task, register it in fbloop/tasks/__init__.py, add prompts/<name>/base/prompts.py
 and a configs/task/<name>_*.yaml.
 """
 from __future__ import annotations

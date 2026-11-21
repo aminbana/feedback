@@ -5,7 +5,7 @@ task: lcbpro
 difficulty: easy        # easy | medium | hard
 index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
 feedback: self_reflection
-prompt_template: base   # prompts/<template>/lcbpro.py
+prompt_template: base   # prompts/lcbpro/<template>/prompts.py
 run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
 
 # judging

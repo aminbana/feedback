@@ -1,7 +1,7 @@
 """Prompt template "base" for LiveCodeBench Pro.
 
 Every string any LLM sees in an lcbpro run (the agent and the external reviewer) is defined here.
-{placeholders} are filled by the harness. New template: copy this folder to prompts/<name>/, edit
+{placeholders} are filled by the harness. New template: copy this folder to prompts/lcbpro/<name>/, edit
 every variant, and set `prompt_template: <name>` in the task YAML.
 """
 

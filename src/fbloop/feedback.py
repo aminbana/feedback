@@ -8,7 +8,7 @@ The code is always fully executed and recorded; feedback types differ only in wh
     self_reflection  no external information
 
 Feedback is only built for steps that produced code: a no-code step is retried instead (see loop.py).
-All wording comes from the prompt file (prompts/<template>/<task>.py). To add a type: subclass
+All wording comes from the prompt file (prompts/<task>/<template>/prompts.py). To add a type: subclass
 Feedback, register it in FEEDBACKS, and add its prompt variants (REVISE[<name>], ...) to the prompt files.
 """
 from __future__ import annotations

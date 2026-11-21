@@ -1,4 +1,4 @@
-"""Loads prompts/<template>/<task>.py (plain Python constants; see prompts/base/lcbpro.py)."""
+"""Loads prompts/<task>/<template>/prompts.py (plain Python constants; see prompts/lcbpro/base/prompts.py)."""
 from __future__ import annotations
 
 import importlib.util
@@ -16,7 +16,7 @@ REQUIRED = [
 
 
 def load_prompts(template: str, task: str) -> ModuleType:
-    path = PROMPTS_DIR / template / f"{task}.py"
+    path = PROMPTS_DIR / task / template / "prompts.py"
     if not path.exists():
         raise FileNotFoundError(f"prompt file {path} not found (prompt_template={template!r}, task={task!r})")
     spec = importlib.util.spec_from_file_location(f"fbloop_prompts_{template}_{task}", path)

@@ -125,10 +125,11 @@ done.txt | error.txt
 
 ## Prompts
 
-Every string any LLM sees is in `prompts/<template>/<task>.py`, e.g. [prompts/base/lcbpro.py](prompts/base/lcbpro.py).
+Every string any LLM sees is in `prompts/<task>/<template>/prompts.py`, e.g. [prompts/lcbpro/base/prompts.py](prompts/lcbpro/base/prompts.py).
 That covers the round-1 prompt, history/fresh wrappers, the per-feedback-type revise instructions,
-report formats and the reviewer prompt. To add a template, copy the folder, redefine every variant,
-and set `prompt_template: <name>`. Step 1 is the official LCB Pro instruction plus the statement.
+report formats and the reviewer prompt. To add a template, copy `prompts/<task>/base/` to
+`prompts/<task>/<name>/`, redefine every variant, and set `prompt_template: <name>`. A new task gets
+its own `prompts/<task>/` folder. Step 1 is the official LCB Pro instruction plus the statement.
 The real Codeforces time and memory limits are appended, because the statements omit them despite
 what the instruction says.
 
@@ -148,7 +149,7 @@ what the instruction says.
 
 ## Extending
 
-- **New task:** subclass `fbloop.tasks.base.Task`, register it in `fbloop/tasks/__init__.py`, and add `prompts/base/<task>.py` and `configs/task/<task>_*.yaml`.
+- **New task:** subclass `fbloop.tasks.base.Task`, register it in `fbloop/tasks/__init__.py`, and add `prompts/<task>/base/prompts.py` and `configs/task/<task>_*.yaml`.
 - **New feedback type:** subclass `Feedback` in `fbloop/feedback.py`, add it to `FEEDBACKS`, and add its prompt variants.
 
 ## Tests
