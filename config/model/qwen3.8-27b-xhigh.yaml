@@ -1,0 +1,30 @@
+# Qwen3.8-27B (thinking mode), reasoning effort: xhigh
+model_path: qwen3.8-27b-xhigh        # results go to runs/.../<model_path>/...
+hf_model: Qwen/Qwen3.8-27B
+served_model_name: Qwen3.8-27B    # one server is shared by all effort variants
+family: qwen3                     # thinking parser: gpt-oss (Harmony channels) | qwen3 (<think> tags)
+host: localhost
+port: 8003
+timeout_s: 18000                  # wall-clock budget per (question, seed); hit -> abort, no done.txt. ~258K tokens at ~20 tok/s is ~4 h
+
+chat_template_kwargs:             # passed to the Qwen3.8 chat template
+  enable_thinking: true
+  reasoning_effort: xhigh            # xhigh (template default) | medium | low
+
+# Model card, thinking mode: temperature=1.0, top_p=0.95, top_k=20, min_p=0.0,
+# presence_penalty=0.0, repetition_penalty=1.0
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  max_tokens: auto                # not sent: vLLM uses max_model_len - prompt tokens (recorded per request)
+
+serve:                            # only used by tools/vllm_checker.py to print the launch command
+  tensor_parallel_size: 2         # 27B bf16 = ~54 GB of weights
+  max_model_len: 262144           # native context length (no RoPE scaling needed)
+  gpu_memory_utilization: 0.90
+  reasoning_parser: qwen3
+  extra_args: ["--language-model-only"]   # skip the vision encoder (text-only benchmarks)
