@@ -4,8 +4,8 @@ hf_model: Qwen/Qwen3.8-27B
 served_model_name: Qwen3.8-27B    # one server is shared by all effort variants
 family: qwen3                     # thinking parser: gpt-oss (Harmony channels) | qwen3 (<think> tags)
 host: localhost
-port: 8003
-timeout_s: 18000                  # wall-clock budget per (question, seed); hit -> abort, no done.txt. ~258K tokens at ~20 tok/s is ~4 h
+port: 8002
+timeout_s: 3600                  # wall-clock budget per model call
 
 chat_template_kwargs:             # passed to the Qwen3.8 chat template
   enable_thinking: true
