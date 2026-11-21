@@ -1,0 +1,9 @@
+# 5 generations (1 initial + up to 4 revisions), fresh conversation style.
+run_path: "{num_steps}/{conversation}/{seed}"   # template; omit for this default
+
+seed: 0                     # repetition id (does not seed any RNG)
+num_steps: 5                # max generations, including the first; stops early when all tests pass
+conversation: fresh         # history: full conversation | fresh: one self-contained prompt per step
+history_max_chars: 400000   # history mode: beyond this, keep round 1 + the latest rounds that fit
+preset: null                # literal path of an experiment dir whose step 1 is reused (see steps5_fresh_preset.yaml)
+runs_root: runs             # relative to the repo root

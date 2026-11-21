@@ -1,0 +1,16 @@
+# LiveCodeBench Pro -- detailed execution report: raw input / output / expected output of the k shortest failing tests
+task_path: "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"   # template; omit for this default
+
+task: lcbpro
+difficulty: easy        # easy | medium | hard
+index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
+feedback: detailed
+prompt_template: base   # prompts/<template>/lcbpro.py
+run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
+
+k: 3                    # failing tests shown, shortest inputs first
+
+# judging
+tl_factor: 1.0          # multiplies the Codeforces time limit when judging
+judge_workers: 4        # tests executed in parallel within this run
+sandbox: noroot         # rlimits + Landlock + seccomp, no root needed

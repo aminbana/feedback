@@ -1,0 +1,683 @@
+difficulty,index,problem_id,title,time_limit_ms,memory_limit_mb,splits
+easy,0,1983A,A. Array Divisibility,1000,256,biannual_2024_7_12
+easy,1,1983B,B. Corner Twist,1000,256,biannual_2024_7_12
+easy,2,1983C,C. Have Your Cake and Eat It Too,2000,256,biannual_2024_7_12
+easy,3,1983D,D. Swap Dilemma,1000,256,biannual_2024_7_12
+easy,4,1988A,A. Split the Multiset,1000,512,biannual_2024_7_12
+easy,5,1988B,B. Make Majority,1500,512,biannual_2024_7_12
+easy,6,1988C,C. Increasing Sequence with Fixed OR,2000,512,biannual_2024_7_12
+easy,7,1990A,A. Submission Bait,1000,256,biannual_2024_7_12
+easy,8,1990B,B. Array Craft,1000,256,biannual_2024_7_12
+easy,9,1990C,C. Mad MAD Sum,2000,256,biannual_2024_7_12
+easy,10,1990D,D. Grid Puzzle,2000,256,biannual_2024_7_12
+easy,11,1991A,A. Maximize the Last Element,1000,256,biannual_2024_7_12
+easy,12,1991B,B. AND Reconstruction,1000,256,biannual_2024_7_12
+easy,13,1991C,C. Absolute Zero,2000,256,biannual_2024_7_12
+easy,14,1992A,A. Only Pluses,1000,256,biannual_2024_7_12
+easy,15,1992B,B. Angry Monk,2000,256,biannual_2024_7_12
+easy,16,1992C,C. Gorilla and Permutation,2000,256,biannual_2024_7_12
+easy,17,1992D,D. Test of Love,2000,256,biannual_2024_7_12
+easy,18,1992E,E. Novice's Mistake,3000,256,biannual_2024_7_12
+easy,19,1993A,A. Question Marks,1000,256,biannual_2024_7_12
+easy,20,1993B,B. Parity and Sum,1000,256,biannual_2024_7_12
+easy,21,1993C,C. Light Switches,2000,256,biannual_2024_7_12
+easy,22,1994A,A. Diverse Game,1000,256,biannual_2024_7_12
+easy,23,1994B,B. Fun Game,1000,256,biannual_2024_7_12
+easy,24,1994C,C. Hungry Games,2000,256,biannual_2024_7_12
+easy,25,1995A,A. Diagonals,1000,256,biannual_2024_7_12
+easy,26,1995B1,B1. Bouquet (Easy Version),1500,512,biannual_2024_7_12
+easy,27,1995C,C. Squaring,2000,256,biannual_2024_7_12
+easy,28,1996A,A. Legs,2000,256,biannual_2024_7_12
+easy,29,1996B,B. Scale,2000,256,biannual_2024_7_12
+easy,30,1996C,C. Sort,5000,256,biannual_2024_7_12
+easy,31,1996D,D. Fun,2000,256,biannual_2024_7_12
+easy,32,1996E,E. Decode,2000,256,biannual_2024_7_12
+easy,33,1997A,A. Strong Password,2000,512,biannual_2024_7_12
+easy,34,1997B,B. Make Three Regions,2000,256,biannual_2024_7_12
+easy,35,1997C,C. Even Positions,2000,256,biannual_2024_7_12
+easy,36,1997D,D. Maximize the Root,3000,256,biannual_2024_7_12
+easy,37,1998A,A. Find K Distinct Points with Fixed Center,1000,256,biannual_2024_7_12
+easy,38,1998B,B. Minimize Equal Sum Subarrays,1500,256,biannual_2024_7_12
+easy,39,1999A,A. A+B Again?,1000,256,biannual_2024_7_12
+easy,40,1999B,B. Card Game,2000,256,biannual_2024_7_12
+easy,41,1999C,C. Showering,2000,256,biannual_2024_7_12
+easy,42,1999D,D. Slavic's Exam,2000,256,biannual_2024_7_12
+easy,43,1999E,E. Triple Operations,1000,256,biannual_2024_7_12
+easy,44,1999F,F. Expected Median,3000,256,biannual_2024_7_12
+easy,45,2000A,A. Primary Task,1000,256,biannual_2024_7_12
+easy,46,2000B,B. Seating in a Bus,2000,256,biannual_2024_7_12
+easy,47,2000C,C. Numeric String Template,2000,256,biannual_2024_7_12
+easy,48,2000D,D. Right Left Wrong,2000,256,biannual_2024_7_12
+easy,49,2000E,E. Photoshoot for Gorillas,2000,256,biannual_2024_7_12
+easy,50,2001A,A. Make All Equal,1000,256,biannual_2024_7_12
+easy,51,2001B,B. Generate Permutation,1500,256,biannual_2024_7_12
+easy,52,2002A,A. Distanced Coloring,1000,256,biannual_2024_7_12
+easy,53,2002B,B. Removals Game,1000,256,biannual_2024_7_12
+easy,54,2002C,C. Black Circles,2000,256,biannual_2024_7_12
+easy,55,2003A,A. Turtle and Good Strings,1000,256,biannual_2024_7_12
+easy,56,2003B,B. Turtle and Piggy Are Playing a Game 2,1000,256,biannual_2024_7_12
+easy,57,2003C,C. Turtle and Good Pairs,2000,256,biannual_2024_7_12
+easy,58,2003D1,D1. Turtle and a MEX Problem (Easy Version),2000,256,biannual_2024_7_12
+easy,59,2004A,A. Closest Point,2000,512,biannual_2024_7_12
+easy,60,2004B,B. Game with Doors,2000,256,biannual_2024_7_12
+easy,61,2004C,C. Splitting Items,2000,256,biannual_2024_7_12
+easy,62,2004D,D. Colored Portals,2000,256,biannual_2024_7_12
+easy,63,2005A,A. Simple Palindrome,1000,256,biannual_2024_7_12
+easy,64,2005B1,B1. The Strict Teacher (Easy Version),1500,256,biannual_2024_7_12
+easy,65,2005B2,B2. The Strict Teacher (Hard Version),1500,256,biannual_2024_7_12
+easy,66,2005C,C. Lazy Narek,2000,256,biannual_2024_7_12
+easy,67,2006A,A. Iris and Game on the Tree,2000,256,biannual_2024_7_12
+easy,68,2006B,B. Iris and the Tree,3000,256,biannual_2024_7_12
+easy,69,2007A,A. Dora's Set,1000,256,biannual_2024_7_12
+easy,70,2007B,B. Index and Maximum Value,1000,256,biannual_2024_7_12
+easy,71,2007C,C. Dora and C++,2000,256,biannual_2024_7_12
+easy,72,2008A,A. Sakurako's Exam,1000,256,biannual_2024_7_12
+easy,73,2008B,B. Square or Not,2000,256,biannual_2024_7_12
+easy,74,2008C,C. Longest Good Array,2000,256,biannual_2024_7_12
+easy,75,2008D,D. Sakurako's Hobby,2000,256,biannual_2024_7_12
+easy,76,2008E,E. Alternating String,2000,256,biannual_2024_7_12
+easy,77,2008F,F. Sakurako's Box,2000,256,biannual_2024_7_12
+easy,78,2008G,G. Sakurako's Task,2000,256,biannual_2024_7_12
+easy,79,2013A,A. Zhan's Blender,1000,256,biannual_2024_7_12
+easy,80,2013B,B. Battle for Survive,1000,256,biannual_2024_7_12
+easy,81,2014A,A. Robin Helps,1000,256,biannual_2024_7_12
+easy,82,2014B,B. Robin Hood and the Major Oak,1000,256,biannual_2024_7_12
+easy,83,2014C,C. Robin Hood in Town,2000,256,biannual_2024_7_12
+easy,84,2014D,D. Robert Hood and Mrs Hood,2000,256,biannual_2024_7_12
+easy,85,2014E,E. Rendez-vous de Marian et Robin,5000,256,biannual_2024_7_12
+easy,86,2018A,A. Cards Partition,2000,256,biannual_2024_7_12
+easy,87,2018C,C. Tree Pruning,3000,256,biannual_2024_7_12
+easy,88,2019A,A. Max Plus Size,1000,256,biannual_2024_7_12
+easy,89,2019B,B. All Pairs Segments,1500,256,biannual_2024_7_12
+easy,90,2020A,A. Find Minimum Operations,1000,256,biannual_2024_7_12
+easy,91,2020B,B. Brightness Begins,1000,256,biannual_2024_7_12
+easy,92,2020C,C. Bitwise Balancing,2000,256,biannual_2024_7_12
+easy,93,2020D,D. Connect the Dots,2000,512,biannual_2024_7_12
+easy,94,2021A,A. Meaning Mean,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,95,2021B,B. Maximize Mex,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,96,2021C1,C1. Adjust The Presentation (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,97,2022A,A. Bus to Pénjamo,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,98,2022B,B. Kar Salesman,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,99,2022C,C. Gerrymandering,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,100,2023A,A. Concatenation of Arrays,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,101,2023B,B. Skipping,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,102,2024A,A. Profitable Interest Rate,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,103,2024B,B. Buying Lemonade,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,104,2025A,A. Two Screens,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,105,2025B,"B. Binomial Coefficients, Kind Of",2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,106,2025C,C. New Game,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,107,2025D,D. Attribute Checks,2500,512,biannual_2024_7_12 quater_2024_10_12
+easy,108,2026A,A. Perpendicular Segments,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,109,2026B,B. Black Cells,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,110,2026C,C. Action Figures,2500,512,biannual_2024_7_12 quater_2024_10_12
+easy,111,2027A,A. Rectangle Arrangement,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,112,2027B,B. Stalin Sort,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,113,2027C,C. Add Zeros,3000,256,biannual_2024_7_12 quater_2024_10_12
+easy,114,2027D1,D1. The Endspeaker (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,115,2028A,"A. Alice's Adventures in ""Chess""",1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,116,2028B,B. Alice's Adventures in Permuting,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,117,2028C,C. Alice's Adventures in Cutting Cake,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,118,2029A,A. Set,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,119,2029B,B. Replacement,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,120,2029C,C. New Rating,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,121,2030A,A. A Gift From Orangutan,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,122,2030B,B. Minimise Oneness,1500,256,biannual_2024_7_12 quater_2024_10_12
+easy,123,2030C,C. A TRUE Battle,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,124,2030D,D. QED's Favorite Permutation,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,125,2031A,A. Penchick and Modern Monument,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,126,2031B,B. Penchick and Satay Sticks,1500,256,biannual_2024_7_12 quater_2024_10_12
+easy,127,2031C,C. Penchick and BBQ Buns,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,128,2031D,D. Penchick and Desert Rabbit,3000,256,biannual_2024_7_12 quater_2024_10_12
+easy,129,2032A,A. Circuit,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,130,2032B,B. Medians,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,131,2032C,C. Trinity,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,132,2033A,A. Sakurako and Kosuke,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,133,2033B,B. Sakurako and Water,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,134,2033C,C. Sakurako's Field Trip,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,135,2033D,D. Kousuke's Assignment,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,136,2033E,"E. Sakurako, Kosuke, and the Permutation",2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,137,2033F,F. Kosuke's Sloth,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,138,2034A,A. King Keykhosrow's Mystery,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,139,2034B,B. Rakhsh's Revival,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,140,2034C,C. Trapped in the Witch's Labyrinth,3000,256,biannual_2024_7_12 quater_2024_10_12
+easy,141,2034D,D. Darius' Wisdom,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,142,2035A,A. Sliding,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,143,2035B,B. Everyone Loves Tres,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,144,2035C,C. Alya and Permutation,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,145,2035D,D. Yet Another Real Number Problem,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,146,2036A,A. Quintomania,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,147,2036B,B. Startup,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,148,2036C,C. Anya and 1100,3000,256,biannual_2024_7_12 quater_2024_10_12
+easy,149,2036D,D. I Love 1543,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,150,2036E,E. Reverse the Rivers,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,151,2037A,A. Twice,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,152,2037B,B. Intercepted Inputs,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,153,2037C,C. Superultra's Favorite Permutation,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,154,2037D,D. Sharky Surfing,3000,256,biannual_2024_7_12 quater_2024_10_12
+easy,155,2039A,A. Shohag Loves Mod,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,156,2039B,B. Shohag Loves Strings,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,157,2039C1,C1. Shohag Loves XOR (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,158,2039C2,C2. Shohag Loves XOR (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,159,2039D,D. Shohag Loves GCD,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,160,2040A,A. Game of Division,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,161,2040B,B. Paint a Strip,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,162,2040C,C. Ordered Permutations,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,163,2042A,A. Greedy Monocarp,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,164,2042B,B. Game with Colored Marbles,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,165,2042C,C. Competitive Fishing,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,166,2043A,A. Coin Transformation,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,167,2043B,B. Digits,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,168,2043C,C. Sums on Segments,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,169,2043D,D. Problem about GCD,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,170,2044A,A. Easy Problem,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,171,2044B,B. Normal Problem,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,172,2044C,C. Hard Problem,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,173,2044D,D. Harder Problem,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,174,2044E,E. Insane Problem,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,175,2044G1,G1. Medium Demon Problem (easy version),2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,176,2046A,A. Swap Columns and Find a Path,2000,512,biannual_2024_7_12 quater_2024_10_12
+easy,177,2046B,B. Move Back at a Cost,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,178,2047A,A. Alyona and a Square Jigsaw Puzzle,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,179,2047B,B. Replace Character,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,180,2048A,A. Kevin and Combination Lock,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,181,2048B,B. Kevin and Permutation,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,182,2048C,C. Kevin and Binary Strings,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,183,2048D,D. Kevin and Competition Memories,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,184,2049A,A. MEX Destruction,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,185,2049B,B. pspspsps,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,186,2049C,C. MEX Cycle,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,187,2050A,A. Line Breaks,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,188,2050B,B. Transfusion,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,189,2050C,C. Uninteresting Number,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,190,2050D,D. Digital string maximization,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,191,2050E,E. Three Strings,2500,256,biannual_2024_7_12 quater_2024_10_12
+easy,192,2050F,F. Maximum modulo equality,5000,256,biannual_2024_7_12 quater_2024_10_12
+easy,193,2051A,A. Preparing for the Olympiad,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,194,2051B,B. Journey,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,195,2051C,C. Preparing for the Exam,1500,256,biannual_2024_7_12 quater_2024_10_12
+easy,196,2051D,D. Counting Pairs,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,197,2051E,E. Best Price,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,198,2053A,A. Tender Carpenter,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,199,2053B,B. Outstanding Impressionist,1000,256,biannual_2024_7_12 quater_2024_10_12
+easy,200,2053C,C. Bewitching Stargazer,2000,256,biannual_2024_7_12 quater_2024_10_12
+easy,201,2053D,D. Refined Product Optimality,3000,512,biannual_2024_7_12 quater_2024_10_12
+easy,202,2055A,A. Two Frogs,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,203,2055B,B. Crafting,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,204,2055C,C. The Trail,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,205,2056A,A. Shape Perimeter,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,206,2056B,B. Find the Permutation,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,207,2056C,C. Palindromic Subsequences,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,208,2057A,A. MEX Table,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,209,2057B,B. Gorilla and the Exam,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,210,2057C,C. Trip to the Olympiad,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,211,2059A,A. Milya and Two Arrays,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,212,2059B,B. Cost of the Array,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,213,2059C,C. Customer Service,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,214,2060A,A. Fibonacciness,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,215,2060B,B. Farmer John's Card Game,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,216,2060C,C. Game of Mathletes,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,217,2060D,D. Subtract Min Sort,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,218,2060E,E. Graph Composition,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,219,2061A,A. Kevin and Arithmetic,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,220,2061B,B. Kevin and Geometry,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,221,2061C,C. Kevin and Puzzle,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,222,2061D,D. Kevin and Numbers,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,223,2062A,A. String,1000,512,biannual_2025_1_6 quater_2025_1_3
+easy,224,2062B,B. Clockwork,1500,512,biannual_2025_1_6 quater_2025_1_3
+easy,225,2062C,C. Cirno and Operations,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,226,2063A,A. Minimal Coprime,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,227,2063B,B. Subsequence Update,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,228,2063C,C. Remove Exactly Two,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,229,2064A,A. Brogramming Contest,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,230,2064B,B. Variety is Discouraged,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,231,2064C,C. Remove the Ends,3000,256,biannual_2025_1_6 quater_2025_1_3
+easy,232,2065A,A. Skibidus and Amog'u,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,233,2065B,B. Skibidus and Ohio,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,234,2065C1,C1. Skibidus and Fanum Tax (easy version),2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,235,2065C2,C2. Skibidus and Fanum Tax (hard version),2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,236,2065D,D. Skibidus and Sigma,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,237,2065E,E. Skibidus and Rizz,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,238,2065F,F. Skibidus and Slay,4000,512,biannual_2025_1_6 quater_2025_1_3
+easy,239,2065G,G. Skibidus and Capping,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,240,2067A,A. Adjacent Digit Sums,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,241,2067B,B. Two Large Bags,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,242,2067C,C. Devyatkino,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,243,2069A,A. Was there an Array?,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,244,2069B,B. Set of Strangers,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,245,2069C,C. Beautiful Sequence,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,246,2069D,D. Palindrome Shuffle,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,247,2070A,A. FizzBuzz Remixed,1000,512,biannual_2025_1_6 quater_2025_1_3
+easy,248,2070B,B. Robot Program,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,249,2070C,C. Limited Repainting,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,250,2070D,D. Tree Jumps,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,251,2071A,A. The Play Never Ends,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,252,2071B,B. Perfecto,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,253,2071C,C. Trapmigiano Reggiano,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,254,2071D1,D1. Infinite Sequence (Easy Version),2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,255,2072A,"A. New World, New Me, New Array",1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,256,2072B,"B. Having Been a Treasurer in the Past, I Help Goblins Deceive",2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,257,2072C,C. Creating Keys for StORages Has Become My Main Skill,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,258,2072D,"D. For Wizards, the Exam Is Easy, but I Couldn't Handle It",2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,259,2072E,E. Do You Love Your Hero and His Two-Hit Multi-Target Attacks?,3000,256,biannual_2025_1_6 quater_2025_1_3
+easy,260,2072F,"F. Goodbye, Banker Life",3000,256,biannual_2025_1_6 quater_2025_1_3
+easy,261,2074A,A. Draw a Square,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,262,2074B,B. The Third Side,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,263,2074C,C. XOR and Triangle,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,264,2074D,D. Counting Points,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,265,2075A,A. To Zero,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,266,2075B,B. Array Recoloring,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,267,2075C,C. Two Colors,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,268,2077A,A. Breach of Faith,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,269,2078A,A. Final Verdict,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,270,2078B,B. Vicious Labyrinth,1500,256,biannual_2025_1_6 quater_2025_1_3
+easy,271,2078D,D. Scammy Game Ad,3000,256,biannual_2025_1_6 quater_2025_1_3
+easy,272,2084A,A. Max and Mod,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,273,2084B,B. MIN = GCD,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,274,2084C,C. You Soared Afar With Grace,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,275,2084D,D. Arcology On Permafrost,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,276,2085A,A. Serval and String Theory,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,277,2085B,B. Serval and Final MEX,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,278,2085C,C. Serval and The Formula,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,279,2086A,A. Cloudberry Jam,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,280,2086B,B. Large Array and Segments,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,281,2086C,C. Disappearing Permutation,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,282,2086D,D. Even String,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,283,2089A,A. Simple Permutation,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,284,2090A,A. Treasure Hunt,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,285,2090B,B. Pushing Balls,1000,512,biannual_2025_1_6 quater_2025_1_3
+easy,286,2090C,C. Dining Hall,2000,512,biannual_2025_1_6 quater_2025_1_3
+easy,287,2091A,A. Olympiad Date,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,288,2091B,B. Team Training,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,289,2091C,C. Combination Lock,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,290,2091D,D. Place of the Olympiad,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,291,2091E,E. Interesting Ratio,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,292,2091F,F. Igor and Mountain,5000,512,biannual_2025_1_6 quater_2025_1_3
+easy,293,2092A,A. Kamilka and the Sheep,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,294,2092B,B. Lady Bug,1000,256,biannual_2025_1_6 quater_2025_1_3
+easy,295,2092C,C. Asuna and the Mosquitoes,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,296,2092D,D. Mishkin Energizer,2000,256,biannual_2025_1_6 quater_2025_1_3
+easy,297,2093A,A. Ideal Generator,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,298,2093B,B. Expensive Number,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,299,2093C,C. Simple Repetition,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,300,2093D,D. Skibidi Table,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,301,2093E,E. Min Max MEX,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,302,2093F,F. Hackers and Neural Networks,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,303,2094A,A. Trippi Troppi,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,304,2094B,B. Bobritto Bandito,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,305,2094C,C. Brr Brrr Patapim,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,306,2094D,D. Tung Tung Sahur,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,307,2094E,E. Boneca Ambalabu,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,308,2094F,F. Trulimero Trulicina,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,309,2094G,G. Chimpanzini Bananini,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,310,2096A,A. Wonderful Sticks,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,311,2096B,B. Wonderful Gloves,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,312,2096C,C. Wonderful City,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,313,2097A,A. Sports Betting,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,314,2098A,A. Vadim's Collection,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,315,2098B,B. Sasha and the Apartment Purchase,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,316,2101A,A. Mex in the Grid,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,317,2101B,B. Quartet Swapping,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,318,2102A,A. Dinner Time,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,319,2102B,B. The Picky Cat,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,320,2103A,A. Common Multiple,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,321,2103B,B. Binary Typewriter,1500,256,biannual_2025_1_6 quater_2025_4_6
+easy,322,2103C,C. Median Splits,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,323,2104A,A. Three Decks,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,324,2104B,B. Move to the End,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,325,2104C,C. Card Game,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,326,2104D,D. Array and GCD,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,327,2104E,E. Unpleasant Strings,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,328,2106A,A. Dr. TC,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,329,2106B,B. St. Chroma,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,330,2106C,C. Cherry Bomb,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,331,2106D,D. Flower Boy,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,332,2106E,E. Wolf,4000,256,biannual_2025_1_6 quater_2025_4_6
+easy,333,2107A,A. LRC and VIP,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,334,2107B,B. Apples in Boxes,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,335,2107C,C. Maximum Subarray Sum,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,336,2108A,A. Permutation Warm-Up,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,337,2108B,B. SUMdamental Decomposition,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,338,2108C,C. Neo's Escape,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,339,2109A,A. It's Time To Duel,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,340,2110A,A. Fashionable Array,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,341,2110B,B. Down with Brackets,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,342,2110C,C. Racing,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,343,2110D,D. Fewer Batteries,3000,256,biannual_2025_1_6 quater_2025_4_6
+easy,344,2111A,A. Energy Crystals,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,345,2111B,B. Fibonacci Cubes,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,346,2111C,C. Equal Values,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,347,2111D,D. Creating a Schedule,2500,512,biannual_2025_1_6 quater_2025_4_6
+easy,348,2112A,A. Race,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,349,2112B,B. Shrinking Array,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,350,2112C,C. Coloring Game,2500,256,biannual_2025_1_6 quater_2025_4_6
+easy,351,2112D,D. Reachability and Tree,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,352,2113A,A. Shashliks,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,353,2113B,B. Good Start,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,354,2113C,C. Smilo and Minecraft,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,355,2114A,A. Square Year,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,356,2114B,B. Not Quite a Palindromic String,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,357,2114C,C. Need More Arrays,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,358,2114D,D. Come a Little Closer,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,359,2114E,E. Kirei Attacks the Estate,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,360,2115A,A. Gellyfish and Flaming Peony,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,361,2116A,A. Gellyfish and Tricolor Pansy,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,362,2116B,B. Gellyfish and Baby's Breath,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,363,2117A,A. False Alarm,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,364,2117B,B. Shrink,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,365,2117C,C. Cool Partition,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,366,2117D,D. Retaliation,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,367,2117E,E. Lost Soul,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,368,2117F,F. Wildflower,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,369,2118A,A. Equal Subsequences,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,370,2118B,B. Make It Permutation,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,371,2118C,C. Make It Beautiful,2000,512,biannual_2025_1_6 quater_2025_4_6
+easy,372,2118D1,"D1. Red Light, Green Light (Easy version)",4000,512,biannual_2025_1_6 quater_2025_4_6
+easy,373,2120A,A. Square of Rectangles,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,374,2120B,B. Square Pool,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,375,2120C,C. Divine Tree,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,376,2120D,D. Matrix game,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,377,2121A,A. Letter Home,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,378,2121B,B. Above the Clouds,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,379,2121C,C. Those Who Are With Us,1000,256,biannual_2025_1_6 quater_2025_4_6
+easy,380,2121D,D. 1709,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,381,2121E,E. Sponsor of Your Problems,2000,256,biannual_2025_1_6 quater_2025_4_6
+easy,382,2121F,F. Yamakasi,3000,256,biannual_2025_1_6 quater_2025_4_6
+medium,0,1983E,E. I Love Balls,2000,256,biannual_2024_7_12
+medium,1,1983F,F. array-value,4000,256,biannual_2024_7_12
+medium,2,1983G,G. Your Loss,3000,256,biannual_2024_7_12
+medium,3,1988D,D. The Omnipotent Monster Killer,3000,512,biannual_2024_7_12
+medium,4,1988E,E. Range Minimum Sum,4000,512,biannual_2024_7_12
+medium,5,1991D,D. Prime XOR Coloring,2000,256,biannual_2024_7_12
+medium,6,1991G,G. Grid Reset,2000,256,biannual_2024_7_12
+medium,7,1992F,F. Valuable Cards,4000,512,biannual_2024_7_12
+medium,8,1992G,G. Ultra-Meow,2500,256,biannual_2024_7_12
+medium,9,1993D,D. Med-imize,2000,256,biannual_2024_7_12
+medium,10,1993E,E. Xor-Grid Problem,5000,256,biannual_2024_7_12
+medium,11,1993F1,F1. Dyn-scripted Robot (Easy Version),3000,256,biannual_2024_7_12
+medium,12,1993F2,F2. Dyn-scripted Robot (Hard Version),3000,256,biannual_2024_7_12
+medium,13,1994D,D. Funny Game,2000,256,biannual_2024_7_12
+medium,14,1994E,E. Wooden Game,2000,256,biannual_2024_7_12
+medium,15,1994F,F. Stardew Valley,2000,256,biannual_2024_7_12
+medium,16,1994G,G. Minecraft,2000,512,biannual_2024_7_12
+medium,17,1995D,D. Cases,2000,256,biannual_2024_7_12
+medium,18,1995E1,E1. Let Me Teach You a Lesson (Easy Version),2000,256,biannual_2024_7_12
+medium,19,1995E2,E2. Let Me Teach You a Lesson (Hard Version),2000,256,biannual_2024_7_12
+medium,20,1996F,F. Bomb,2000,256,biannual_2024_7_12
+medium,21,1996G,G. Penacony,3000,512,biannual_2024_7_12
+medium,22,1997E,E. Level Up,4000,512,biannual_2024_7_12
+medium,23,1997F,F. Chips on a Line,5000,512,biannual_2024_7_12
+medium,24,1998C,C. Perform Operations to Maximize Score,3000,256,biannual_2024_7_12
+medium,25,1998D,D. Determine Winning Islands in Race,2000,256,biannual_2024_7_12
+medium,26,1998E1,E1. Eliminating Balls With Merging (Easy Version),4000,512,biannual_2024_7_12
+medium,27,1998E2,E2. Eliminating Balls With Merging (Hard Version),4000,512,biannual_2024_7_12
+medium,28,2000F,F. Color Rows and Columns,3000,256,biannual_2024_7_12
+medium,29,2000G,G. Call During the Journey,4000,256,biannual_2024_7_12
+medium,30,2000H,H. Ksyusha and the Loaded Set,3000,512,biannual_2024_7_12
+medium,31,2001D,D. Longest Max Min Subsequence,2000,256,biannual_2024_7_12
+medium,32,2001E1,E1. Deterministic Heap (Easy Version),3000,512,biannual_2024_7_12
+medium,33,2001E2,E2. Deterministic Heap (Hard Version),4000,512,biannual_2024_7_12
+medium,34,2002D1,D1. DFS Checker (Easy Version),2000,512,biannual_2024_7_12
+medium,35,2002D2,D2. DFS Checker (Hard Version),2000,512,biannual_2024_7_12
+medium,36,2002E,E. Cosmic Rays,2000,512,biannual_2024_7_12
+medium,37,2002F1,F1. Court Blue (Easy Version),3000,512,biannual_2024_7_12
+medium,38,2002F2,F2. Court Blue (Hard Version),4000,512,biannual_2024_7_12
+medium,39,2003D2,D2. Turtle and a MEX Problem (Hard Version),2000,256,biannual_2024_7_12
+medium,40,2003E1,E1. Turtle and Inversions (Easy Version),2000,512,biannual_2024_7_12
+medium,41,2003E2,E2. Turtle and Inversions (Hard Version),2000,512,biannual_2024_7_12
+medium,42,2003F,F. Turtle and Three Sequences,3000,256,biannual_2024_7_12
+medium,43,2004E,E. Not a Nim Problem,2000,512,biannual_2024_7_12
+medium,44,2004F,F. Make a Palindrome,5000,512,biannual_2024_7_12
+medium,45,2005D,D. Alter the GCD,4000,256,biannual_2024_7_12
+medium,46,2005E1,E1. Subtangle Game (Easy Version),2000,256,biannual_2024_7_12
+medium,47,2005E2,E2. Subtangle Game (Hard Version),2000,256,biannual_2024_7_12
+medium,48,2006C,C. Eri and Expanded Sets,3000,512,biannual_2024_7_12
+medium,49,2006D,D. Iris and Adjacent Products,3000,256,biannual_2024_7_12
+medium,50,2008H,H. Sakurako's Test,1000,256,biannual_2024_7_12
+medium,51,2013D,D. Minimize the Difference,2000,256,biannual_2024_7_12
+medium,52,2013E,E. Prefix GCD,2000,256,biannual_2024_7_12
+medium,53,2013F1,F1. Game in Tree (Easy Version),4000,256,biannual_2024_7_12
+medium,54,2014F,F. Sheriff's Defense,2000,256,biannual_2024_7_12
+medium,55,2014G,G. Milky Days,2000,256,biannual_2024_7_12
+medium,56,2014H,H. Robin Hood Archery,3000,256,biannual_2024_7_12
+medium,57,2018B,B. Speedbreaker,2000,256,biannual_2024_7_12
+medium,58,2018D,D. Max Plus Min Plus Size,2000,256,biannual_2024_7_12
+medium,59,2018F1,F1. Speedbreaker Counting (Easy Version),2000,1024,biannual_2024_7_12
+medium,60,2018F2,F2. Speedbreaker Counting (Medium Version),10000,1024,biannual_2024_7_12
+medium,61,2020E,E. Expected Power,4000,256,biannual_2024_7_12
+medium,62,2020F,F. Count Leaves,4000,256,biannual_2024_7_12
+medium,63,2021C2,C2. Adjust The Presentation (Hard Version),5000,256,biannual_2024_7_12 quater_2024_10_12
+medium,64,2021D,"D. Boss, Thirsty",2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,65,2021E1,E1. Digital Village (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,66,2021E2,E2. Digital Village (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,67,2021E3,E3. Digital Village (Extreme Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,68,2022E1,E1. Billetes MX (Easy Version),2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,69,2022E2,E2. Billetes MX (Hard Version),2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,70,2023C,C. C+K+S,3000,256,biannual_2024_7_12 quater_2024_10_12
+medium,71,2023D,D. Many Games,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,72,2025E,E. Card Game,2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,73,2025F,F. Choose Your Queries,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,74,2025G,G. Variable Damage,5000,512,biannual_2024_7_12 quater_2024_10_12
+medium,75,2026D,D. Sums of Segments,4000,512,biannual_2024_7_12 quater_2024_10_12
+medium,76,2026E,E. Best Subsequence,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,77,2026F,F. Bermart Ice Cream,2000,1024,biannual_2024_7_12 quater_2024_10_12
+medium,78,2027D2,D2. The Endspeaker (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,79,2027E1,E1. Bit Game (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,80,2028D,D. Alice's Adventures in Cards,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,81,2028E,E. Alice's Adventures in the Rabbit Hole,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,82,2028F,F. Alice's Adventures in Addition,3000,32,biannual_2024_7_12 quater_2024_10_12
+medium,83,2029D,D. Cool Graph,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,84,2029E,E. Common Generator,2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,85,2029F,F. Palindrome Everywhere,2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,86,2029G,G. Balanced Problem,3000,1024,biannual_2024_7_12 quater_2024_10_12
+medium,87,2030E,E. MEXimize the Score,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,88,2030F,F. Orangutan Approved Subarrays,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,89,2030G1,G1. The Destruction of the Universe (Easy Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+medium,90,2031E,E. Penchick and Chloe's Trees,3500,512,biannual_2024_7_12 quater_2024_10_12
+medium,91,2032E,E. Balanced,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,92,2032F,F. Peanuts,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,93,2033G,G. Sakurako and Chefir,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,94,2034E,E. Permutations Harmony,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,95,2034F1,F1. Khayyam's Royal Decree (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,96,2034F2,F2. Khayyam's Royal Decree (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,97,2035E,E. Monster,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,98,2035F,F. Tree Operations,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,99,2036F,F. XORificator 3000,1000,256,biannual_2024_7_12 quater_2024_10_12
+medium,100,2037F,F. Ardent Flames,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,101,2037G,G. Natlan Exploring,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,102,2039E,E. Shohag Loves Inversions,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,103,2039F1,F1. Shohag Loves Counting (Easy Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+medium,104,2040D,D. Non Prime Tree,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,105,2040E,E. Control of Randomness,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,106,2040F,F. Number of Cubes,5000,256,biannual_2024_7_12 quater_2024_10_12
+medium,107,2042D,D. Recommendations,2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,108,2042E,E. Vertex Pairs,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,109,2042F,F. Two Subarrays,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,110,2043E,E. Matrix Transformation,1000,256,biannual_2024_7_12 quater_2024_10_12
+medium,111,2043F,F. Nim,6000,512,biannual_2024_7_12 quater_2024_10_12
+medium,112,2043G,G. Problem with Queries,8000,1024,biannual_2024_7_12 quater_2024_10_12
+medium,113,2044F,F. Easy Demon Problem,4000,256,biannual_2024_7_12 quater_2024_10_12
+medium,114,2044G2,G2. Medium Demon Problem (hard version),2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,115,2044H,H. Hard Demon Problem,3500,512,biannual_2024_7_12 quater_2024_10_12
+medium,116,2046C,C. Adventurers,3000,256,biannual_2024_7_12 quater_2024_10_12
+medium,117,2046E1,E1. Cheops and a Contest (Easy Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+medium,118,2048E,E. Kevin and Bipartite Graph,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,119,2048F,F. Kevin and Math Class,2000,1024,biannual_2024_7_12 quater_2024_10_12
+medium,120,2048G,G. Kevin and Matrices,6000,256,biannual_2024_7_12 quater_2024_10_12
+medium,121,2049D,D. Shift + Esc,2500,512,biannual_2024_7_12 quater_2024_10_12
+medium,122,2049F,F. MEX OR Mania,4000,1024,biannual_2024_7_12 quater_2024_10_12
+medium,123,2050G,G. Tree Destruction,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,124,2051F,F. Joker,2000,256,biannual_2024_7_12 quater_2024_10_12
+medium,125,2051G,G. Snakes,3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,126,2053E,E. Resourceful Caterpillar Sequence,2000,512,biannual_2024_7_12 quater_2024_10_12
+medium,127,2053F,F. Earnest Matrix Complement,5000,512,biannual_2024_7_12 quater_2024_10_12
+medium,128,2053I1,I1. Affectionate Arrays (Easy Version),3000,512,biannual_2024_7_12 quater_2024_10_12
+medium,129,2055D,D. Scarecrow,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,130,2055E,E. Haystacks,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,131,2056D,D. Unique Median,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,132,2056E,E. Nested Segments,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,133,2056F1,F1. Xor of Median (Easy Version),3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,134,2056F2,F2. Xor of Median (Hard Version),3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,135,2057D,D. Gifts Order,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,136,2057E1,E1. Another Exercise on Graphs (Easy Version),3000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,137,2057E2,E2. Another Exercise on Graphs (hard version),3000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,138,2057G,G. Secret Message,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,139,2059D,D. Graph and Graph,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,140,2059E1,E1. Stop Gaming (Easy Version),3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,141,2059E2,E2. Stop Gaming (Hard Version),3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,142,2060F,F. Multiplicative Arrays,4000,512,biannual_2025_1_6 quater_2025_1_3
+medium,143,2060G,G. Bugged Sort,4000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,144,2061E,E. Kevin and And,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,145,2061F1,F1. Kevin and Binary String (Easy Version),2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,146,2062D,D. Balanced Tree,3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,147,2062E1,E1. The Game (Easy Version),4000,512,biannual_2025_1_6 quater_2025_1_3
+medium,148,2062F,F. Traveling Salescat,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,149,2063D,D. Game With Triangles,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,150,2063E,E. Triangle Tree,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,151,2063F1,F1. Counting Is Not Fun (Easy Version),3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,152,2063F2,F2. Counting Is Not Fun (Hard Version),3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,153,2064D,D. Eating,5000,512,biannual_2025_1_6 quater_2025_1_3
+medium,154,2064E,E. Mycraft Sand Sort,3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,155,2064F,F. We Be Summing,3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,156,2065H,H. Bro Thinks He's Him,3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,157,2066B,B. White Magic,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,158,2066C,C. Bitwise Slides,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,159,2066D1,D1. Club of Young Aircraft Builders (easy version),4000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,160,2066D2,D2. Club of Young Aircraft Builders (hard version),4000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,161,2069E,"E. A, B, AB and BA",2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,162,2069F,F. Graph Inclusion,5000,512,biannual_2025_1_6 quater_2025_1_3
+medium,163,2070E,E. Game with Binary String,3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,164,2070F,F. Friends and Pizza,8000,512,biannual_2025_1_6 quater_2025_1_3
+medium,165,2071D2,D2. Infinite Sequence (Hard Version),2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,166,2071E,E. LeaFall,3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,167,2071F,F. Towering Arrays,6000,1024,biannual_2025_1_6 quater_2025_1_3
+medium,168,2072G,G. I've Been Flipping Numbers for 300 Years and Calculated the Sum,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,169,2074F,F. Counting Necessary Nodes,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,170,2074G,G. Game With Triangles: Season 2,4000,512,biannual_2025_1_6 quater_2025_1_3
+medium,171,2075D,D. Equalization,3500,256,biannual_2025_1_6 quater_2025_1_3
+medium,172,2075E,E. XOR Matrix,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,173,2075F,F. Beautiful Sequence Returns,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,174,2077C,C. Binary Subsequence Value Sum,3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,175,2077E,E. Another Folding Strip,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,176,2084E,E. Blossom,4000,512,biannual_2025_1_6 quater_2025_4_6
+medium,177,2084F,F. Skyscape,4000,512,biannual_2025_1_6 quater_2025_4_6
+medium,178,2084G1,G1. Wish Upon a Satellite (Easy Version),4000,512,biannual_2025_1_6 quater_2025_4_6
+medium,179,2085D,D. Serval and Kaitenzushi Buffet,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,180,2085E,E. Serval and Modulo,2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,181,2085F1,F1. Serval and Colorful Array (Easy Version),2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,182,2085F2,F2. Serval and Colorful Array (Hard Version),2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,183,2086E,E. Zebra-like Numbers,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,184,2089B1,B1. Canteen (Easy Version),2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,185,2089B2,B2. Canteen (Hard Version),2000,512,biannual_2025_1_6 quater_2025_1_3
+medium,186,2089C1,C1. Key of Like (Easy Version),3000,512,biannual_2025_1_6 quater_2025_1_3
+medium,187,2091G,G. Gleb and Boating,3000,256,biannual_2025_1_6 quater_2025_1_3
+medium,188,2092E,E. She knows...,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,189,2092F,F. Andryusha and CCB,2000,256,biannual_2025_1_6 quater_2025_1_3
+medium,190,2093G,G. Shorten the Array,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,191,2094H,H. La Vaca Saturno Saturnita,4000,256,biannual_2025_1_6 quater_2025_4_6
+medium,192,2096D,D. Wonderful Lightbulbs,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,193,2096E,E. Wonderful Teddy Bears,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,194,2097B,B. Baggage Claim,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,195,2097C,C. Bermuda Triangle,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,196,2097D,D. Homework,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,197,2101C,C. 23 Kingdom,4000,256,biannual_2025_1_6 quater_2025_4_6
+medium,198,2101D,D. Mani and Segments,3000,256,biannual_2025_1_6 quater_2025_4_6
+medium,199,2103D,D. Local Construction,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,200,2103E,E. Keep the Sum,2500,256,biannual_2025_1_6 quater_2025_4_6
+medium,201,2103F,F. Maximize Nor,4000,1024,biannual_2025_1_6 quater_2025_4_6
+medium,202,2104F,F. Numbers and Strings,3000,512,biannual_2025_1_6 quater_2025_4_6
+medium,203,2104G,G. Modulo 3,4000,512,biannual_2025_1_6 quater_2025_4_6
+medium,204,2106F,F. Goblin,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,205,2107D,D. Apple Tree Traversing,5000,512,biannual_2025_1_6 quater_2025_4_6
+medium,206,2107E,E. Ain and Apple Tree,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,207,2107F1,F1. Cycling (Easy Version),2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,208,2107F2,F2. Cycling (Hard Version),5000,1024,biannual_2025_1_6 quater_2025_4_6
+medium,209,2108E,E. Spruce Dispute,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,210,2108F,F. Fallen Towers,3000,256,biannual_2025_1_6 quater_2025_4_6
+medium,211,2109D,D. D/D/D,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,212,2109E,E. Binary String Wowee,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,213,2109F,F. Penguin Steps,3000,512,biannual_2025_1_6 quater_2025_4_6
+medium,214,2110E,E. Melody,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,215,2110F,F. Faculty,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,216,2111E,E. Changing the String,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,217,2111F,F. Puzzle,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,218,2112E,E. Tree Colorings,4000,256,biannual_2025_1_6 quater_2025_4_6
+medium,219,2112F,F. Variables and Operations,5000,512,biannual_2025_1_6 quater_2025_4_6
+medium,220,2113D,D. Cheater,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,221,2113E,E. From Kazan with Love,4000,1024,biannual_2025_1_6 quater_2025_4_6
+medium,222,2113F,F. Two Arrays,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,223,2114F,F. Small Operations,3000,256,biannual_2025_1_6 quater_2025_4_6
+medium,224,2114G,G. Build an Array,1000,512,biannual_2025_1_6 quater_2025_4_6
+medium,225,2115B,B. Gellyfish and Camellia Japonica,2000,512,biannual_2025_1_6 quater_2025_4_6
+medium,226,2115C,C. Gellyfish and Eternal Violet,2000,1024,biannual_2025_1_6 quater_2025_4_6
+medium,227,2115D,D. Gellyfish and Forget-Me-Not,2000,1024,biannual_2025_1_6 quater_2025_4_6
+medium,228,2117G,G. Omg Graph,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,229,2117H,H. Incessant Rain,3000,192,biannual_2025_1_6 quater_2025_4_6
+medium,230,2118D2,"D2. Red Light, Green Light (Hard version)",4000,512,biannual_2025_1_6 quater_2025_4_6
+medium,231,2118E,E. Grid Coloring,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,232,2120E,E. Lanes of Cars,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,233,2120F,F. Superb Graphs,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,234,2120G,G. Eulerian Line Graph,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,235,2121G,G. Gangsta,2000,256,biannual_2025_1_6 quater_2025_4_6
+medium,236,2121H,H. Ice Baby,2000,512,biannual_2025_1_6 quater_2025_4_6
+hard,0,1991H,H. Prime Split Game,2000,256,biannual_2024_7_12
+hard,1,2002G,G. Lattice Optimizing,7000,1024,biannual_2024_7_12
+hard,2,2002H,H. Counting 101,10100,1010,biannual_2024_7_12
+hard,3,2006E,E. Iris's Full Binary Tree,4000,1024,biannual_2024_7_12
+hard,4,2006F,F. Dora's Paint,3000,512,biannual_2024_7_12
+hard,5,2013F2,F2. Game in Tree (Hard Version),4000,256,biannual_2024_7_12
+hard,6,2018E1,E1. Complex Segments (Easy Version),6000,256,biannual_2024_7_12
+hard,7,2018E2,E2. Complex Segments (Hard Version),13000,256,biannual_2024_7_12
+hard,8,2018F3,F3. Speedbreaker Counting (Hard Version),10000,1024,biannual_2024_7_12
+hard,9,2023E,E. Tree of Life,2000,512,biannual_2024_7_12 quater_2024_10_12
+hard,10,2023F,F. Hills and Pits,3000,512,biannual_2024_7_12 quater_2024_10_12
+hard,11,2027E2,E2. Bit Game (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,12,2029H,H. Message Spread,12000,1024,biannual_2024_7_12 quater_2024_10_12
+hard,13,2029I,I. Variance Challenge,6000,256,biannual_2024_7_12 quater_2024_10_12
+hard,14,2030G2,G2. The Destruction of the Universe (Hard Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+hard,15,2034G2,G2. Simurgh's Watch (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,16,2034H,H. Rayan vs. Rayaneh,4000,512,biannual_2024_7_12 quater_2024_10_12
+hard,17,2035G1,G1. Go Learn! (Easy Version),5000,256,biannual_2024_7_12 quater_2024_10_12
+hard,18,2035G2,G2. Go Learn! (Hard Version),5000,256,biannual_2024_7_12 quater_2024_10_12
+hard,19,2035H,H. Peak Productivity Forces,3000,256,biannual_2024_7_12 quater_2024_10_12
+hard,20,2039F2,F2. Shohag Loves Counting (Hard Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+hard,21,2039G,G. Shohag Loves Pebae,5000,768,biannual_2024_7_12 quater_2024_10_12
+hard,22,2039H1,H1. Cool Swap Walk (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,23,2039H2,H2. Cool Swap Walk (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,24,2046D,D. For the Emperor!,2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,25,2046E2,E2. Cheops and a Contest (Hard Version),4000,512,biannual_2024_7_12 quater_2024_10_12
+hard,26,2046F1,F1. Yandex Cuneiform (Easy Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,27,2046F2,F2. Yandex Cuneiform (Hard Version),2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,28,2048H,H. Kevin and Strange Operation,2000,256,biannual_2024_7_12 quater_2024_10_12
+hard,29,2048I1,I1. Kevin and Puzzle (Easy Version),2000,512,biannual_2024_7_12 quater_2024_10_12
+hard,30,2048I2,I2. Kevin and Puzzle (Hard Version),6000,512,biannual_2024_7_12 quater_2024_10_12
+hard,31,2053G,G. Naive String Splits,10000,1024,biannual_2024_7_12 quater_2024_10_12
+hard,32,2053H,H. Delicate Anti-monotonous Operations,2000,512,biannual_2024_7_12 quater_2024_10_12
+hard,33,2053I2,I2. Affectionate Arrays (Hard Version),3000,512,biannual_2024_7_12 quater_2024_10_12
+hard,34,2055F,F. Cosmic Divide,4000,256,biannual_2025_1_6 quater_2025_1_3
+hard,35,2057F,F. Formation,3000,512,biannual_2025_1_6 quater_2025_1_3
+hard,36,2057H,H. Coffee Break,2000,256,biannual_2025_1_6 quater_2025_1_3
+hard,37,2061F2,F2. Kevin and Binary String (Hard Version),2000,256,biannual_2025_1_6 quater_2025_1_3
+hard,38,2061H1,H1. Kevin and Stones (Easy Version),4000,512,biannual_2025_1_6 quater_2025_1_3
+hard,39,2061H2,H2. Kevin and Stones (Hard Version),4000,512,biannual_2025_1_6 quater_2025_1_3
+hard,40,2061I,I. Kevin and Nivek,4000,512,biannual_2025_1_6 quater_2025_1_3
+hard,41,2062G,G. Permutation Factory,2000,512,biannual_2025_1_6 quater_2025_1_3
+hard,42,2062H,H. Galaxy Generator,4000,512,biannual_2025_1_6 quater_2025_1_3
+hard,43,2066E,E. Tropical Season,4000,1024,biannual_2025_1_6 quater_2025_1_3
+hard,44,2066F,F. Curse,3000,1024,biannual_2025_1_6 quater_2025_1_3
+hard,45,2077D,D. Maximum Polygon,3000,256,biannual_2025_1_6 quater_2025_1_3
+hard,46,2077F,F. AND x OR,5000,1024,biannual_2025_1_6 quater_2025_1_3
+hard,47,2077G,G. RGB Walking,2500,256,biannual_2025_1_6 quater_2025_1_3
+hard,48,2084G2,G2. Wish Upon a Satellite (Hard Version),4000,512,biannual_2025_1_6 quater_2025_4_6
+hard,49,2084H,H. Turtle and Nediam 2,2000,512,biannual_2025_1_6 quater_2025_4_6
+hard,50,2089C2,C2. Key of Like (Hard Version),3000,512,biannual_2025_1_6 quater_2025_1_3
+hard,51,2089D,D. Conditional Operators,2000,256,biannual_2025_1_6 quater_2025_1_3
+hard,52,2089E,E. Black Cat Collapse,3000,1024,biannual_2025_1_6 quater_2025_1_3
+hard,53,2096F,F. Wonderful Impostors,2000,256,biannual_2025_1_6 quater_2025_4_6
+hard,54,2096H,H. Wonderful XOR Problem,2000,256,biannual_2025_1_6 quater_2025_4_6
+hard,55,2097E,E. Clearing the Snowdrift,2000,1024,biannual_2025_1_6 quater_2025_4_6
+hard,56,2097F,F. Lost Luggage,2000,256,biannual_2025_1_6 quater_2025_4_6
+hard,57,2101E,E. Kia Bakes a Cake,6000,512,biannual_2025_1_6 quater_2025_4_6
+hard,58,2115E,E. Gellyfish and Mayflower,3000,1024,biannual_2025_1_6 quater_2025_4_6
+hard,59,2115F1,F1. Gellyfish and Lycoris Radiata (Easy Version),3000,1024,biannual_2025_1_6 quater_2025_4_6
+hard,60,2115F2,F2. Gellyfish and Lycoris Radiata (Hard Version),5000,1024,biannual_2025_1_6 quater_2025_4_6
+hard,61,2118F,F. Shifts and Swaps,6000,512,biannual_2025_1_6 quater_2025_4_6

@@ -1,0 +1,17 @@
+# LiveCodeBench Pro -- LLM evaluator: a fresh-context LLM reviews problem + code (no execution results)
+task_path: "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"   # template; omit for this default
+
+task: lcbpro
+difficulty: easy        # easy | medium | hard
+index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
+feedback: llm_evaluator
+prompt_template: base   # prompts/<template>/lcbpro.py
+run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
+
+evaluator_model: null   # model config name/path of the reviewer; null = same as the agent (--model)
+                        # (its settings can be overridden with evaluator.key=value, e.g. evaluator.port=8003)
+
+# judging
+tl_factor: 1.0          # multiplies the Codeforces time limit when judging
+judge_workers: 4        # tests executed in parallel within this run
+sandbox: noroot         # rlimits + Landlock + seccomp, no root needed

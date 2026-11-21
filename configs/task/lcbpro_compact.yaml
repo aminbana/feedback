@@ -1,0 +1,23 @@
+# LiveCodeBench Pro -- compact execution report: like detailed, long data abbreviated + token mismatch stats
+task_path: "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"   # template; omit for this default
+
+task: lcbpro
+difficulty: easy        # easy | medium | hard
+index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
+feedback: compact
+prompt_template: base   # prompts/<template>/lcbpro.py
+run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
+
+k: 3                    # failing tests shown, shortest inputs first
+head_items: 5           # a line with more than head+tail tokens -> "h1 .. h5 ... t1 .. t5 [n items]"
+tail_items: 5
+head_lines: 3           # a block with more than head+tail lines -> first lines, "...", last lines
+tail_lines: 3
+head_chars: 10          # a token longer than head+tail chars -> "abc...xyz [n chars]"
+tail_chars: 10
+compile_log_lines: 30   # compiler output: first lines only
+
+# judging
+tl_factor: 1.0          # multiplies the Codeforces time limit when judging
+judge_workers: 4        # tests executed in parallel within this run
+sandbox: noroot         # rlimits + Landlock + seccomp, no root needed

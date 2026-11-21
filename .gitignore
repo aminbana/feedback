@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+*.deb
+# datasets / test cases / binaries live here; only the problem index is committed
+/data/*
+!/data/lcbpro/
+/data/lcbpro/*
+!/data/lcbpro/index.csv
+# other large or generated artifacts
+*.zip
+*.parquet
+*.tar
+*.tar.gz
+*.egg-info/
+build/
+dist/
+.cache/

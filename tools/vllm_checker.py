@@ -61,7 +61,7 @@ def main() -> None:
     dead = []
     for (host, port, served), entries in sorted(servers.items(), key=lambda kv: kv[0][1]):
         ids = served_models(host, port, args.timeout)
-        names = ", ".join(cfg["model_name"] for _, cfg in entries)
+        names = ", ".join(cfg["model_path"] for _, cfg in entries)
         if ids is not None and served in ids:
             print(f"[ALIVE] {served} @ {host}:{port}  ({names})")
             continue
