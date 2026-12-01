@@ -40,8 +40,9 @@ class Feedback:
         """How many failed-test outputs the judge should keep for this feedback."""
         return 0
 
-    def build(self, code: str, result: EvalResult, timeout: Callable[[float], float]) -> FeedbackOut:
-        """`code` is never None here; `timeout(per_call_s)` gives the time left for an LLM call."""
+    def build(self, code: str, result: EvalResult,
+              timeout: Callable[[float | None], float | None]) -> FeedbackOut:
+        """`code` is never None here; `timeout(per_call_s)` gives the time left for an LLM call (None = no limit)."""
         raise NotImplementedError
 
 

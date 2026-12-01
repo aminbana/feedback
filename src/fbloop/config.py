@@ -25,7 +25,7 @@ from fbloop.tasks import get_task_class
 MODEL_DEFAULTS = {
     "model_path": None,
     "host": "localhost",
-    "timeout_s": 3600,                 # wall-clock budget of one LLM call
+    "timeout_s": None,                 # wall-clock budget of one LLM call; none = no limit
     "chat_template_kwargs": {},
     "sampling": {},
 }
@@ -35,7 +35,7 @@ TASK_DEFAULTS = {
     "feedback": None,                  # detailed / compact / aggregate / llm_evaluator / self_reflection; none (or omitted) = single-step runs only
     "prompt_template": "base",
     "evaluator_model": None,           # llm_evaluator only: a model config name/path; null = the agent's model
-    "run_timeout_s": 7200,             # wall-clock budget of the whole run
+    "run_timeout_s": None,             # wall-clock budget of the whole run; none = no limit
 }
 RUN_DEFAULTS = {
     "run_path": None,
@@ -127,6 +127,19 @@ def scalars(d: dict) -> dict:
     return {k: v for k, v in d.items() if not isinstance(v, (dict, list))}
 
 
+def parse_timeout(value, what: str) -> float | None:
+    """A timeout in seconds (> 0), or none/null = no limit."""
+    if value is None or (isinstance(value, str) and value.strip().lower() == "none"):
+        return None
+    try:
+        t = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{what} must be a number of seconds or none, got {value!r}") from None
+    if not t > 0:
+        raise ValueError(f"{what} must be > 0 (or none for no limit), got {value!r}")
+    return t
+
+
 def load_model(ref: str, override: dict) -> tuple[dict, Path]:
     path = config_file("model", ref)
     cfg = deep_merge(deep_merge(MODEL_DEFAULTS, load_yaml(path)), override)
@@ -195,6 +208,11 @@ def resolve(model_ref: str, task_ref: str, run_ref: str, overrides: list[str] | 
         raise ValueError(f"task config {task_src} has no feedback type, so it only works with num_steps: 1 "
                          f"(got {run['num_steps']}); pick a feedback type for longer runs")
     run_path = fill(run.get("run_path") or "{num_steps}/{conversation}/{seed}", scalars(run), "run_path")
+
+    model["timeout_s"] = parse_timeout(model["timeout_s"], "model.timeout_s")
+    if evaluator is not None:
+        evaluator["timeout_s"] = parse_timeout(evaluator["timeout_s"], "evaluator.timeout_s")
+    task["run_timeout_s"] = parse_timeout(task["run_timeout_s"], "task.run_timeout_s")
 
     sources = {"model": str(model_src), "task": str(task_src), "run": str(run_src), "overrides": list(overrides or [])}
     return Configs(model=model, task=task, run=run, evaluator=evaluator, sources=sources,

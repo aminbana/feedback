@@ -188,6 +188,24 @@ def test_preset_reuses_step1(tmp_path, fake_llm):
     assert (cfgs.exp_dir / "step_01" / "code.cpp").read_text() == (pre.exp_dir / "step_01" / "code.cpp").read_text()
 
 
+def test_timeouts_none_by_default(tmp_path, fake_llm):
+    cfgs = run(tmp_path, fake_llm, "aggregate")
+    assert cfgs.model["timeout_s"] is None and cfgs.task["run_timeout_s"] is None
+    runner = Runner(cfgs)
+    assert runner.deadline is None and runner.call_timeout(None) is None and runner.call_timeout(5) == 5
+    fake_llm.script = [answer(GOOD_1983A)]
+    fake_llm.delay = 2
+    assert runner.run() == 0 and (cfgs.exp_dir / "done.txt").exists()
+    # explicit values (and the none / null spellings) still parse
+    cfgs = run(tmp_path, fake_llm, "aggregate", extra=["model.timeout_s=30", "task.run_timeout_s=null"])
+    assert cfgs.model["timeout_s"] == 30.0 and cfgs.task["run_timeout_s"] is None
+    cfgs = run(tmp_path, fake_llm, "aggregate", extra=["model.timeout_s=None"])
+    assert cfgs.model["timeout_s"] is None
+    for bad in ("model.timeout_s=0", "task.run_timeout_s=-5", "task.run_timeout_s=soon"):
+        with pytest.raises(ValueError):
+            run(tmp_path, fake_llm, "aggregate", extra=[bad])
+
+
 def test_timeouts_fail_without_done(tmp_path, fake_llm):
     fake_llm.script = [answer(GOOD_1983A)]
     fake_llm.delay = 3

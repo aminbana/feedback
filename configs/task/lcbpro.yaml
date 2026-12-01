@@ -8,7 +8,7 @@ difficulty: easy        # easy | medium | hard
 index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
 feedback: none          # no feedback type (also the default if omitted): requires num_steps: 1
 prompt_template: base   # prompts/lcbpro/<template>/prompts.py
-run_timeout_s: 7200     # wall-clock budget of the whole run (LLM call + judging); exceeded -> failure
+run_timeout_s: none     # wall-clock budget of the whole run (LLM calls + judging) in seconds, exceeded -> failure; none = no limit
 
 # judging
 tl_factor: 1.0          # multiplies the Codeforces time limit when judging

@@ -6,7 +6,7 @@ difficulty: easy        # easy | medium | hard
 index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
 feedback: llm_evaluator
 prompt_template: base   # prompts/lcbpro/<template>/prompts.py
-run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
+run_timeout_s: none     # wall-clock budget of the whole run (LLM calls + judging) in seconds, exceeded -> failure; none = no limit
 
 evaluator_model: null   # model config name/path of the reviewer; null = same as the agent (--model)
                         # (its settings can be overridden with evaluator.key=value, e.g. evaluator.port=8003)

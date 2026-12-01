@@ -6,7 +6,7 @@ difficulty: easy        # easy | medium | hard
 index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
 feedback: compact
 prompt_template: base   # prompts/lcbpro/<template>/prompts.py
-run_timeout_s: 7200     # wall-clock budget of the whole run (LLM calls + judging); exceeded -> failure
+run_timeout_s: none     # wall-clock budget of the whole run (LLM calls + judging) in seconds, exceeded -> failure; none = no limit
 
 k: 3                    # failing tests shown, shortest inputs first
 head_items: 5           # a line with more than head+tail tokens -> "h1 .. h5 ... t1 .. t5 [n items]"

@@ -65,16 +65,19 @@ class LLMClient:
             body["chat_template_kwargs"] = dict(self.cfg["chat_template_kwargs"])
         return body
 
-    def chat(self, messages: list[dict], timeout: float) -> Generation:
-        if timeout <= 0:
+    def chat(self, messages: list[dict], timeout: float | None) -> Generation:
+        """`timeout` in seconds for the whole request; None = wait indefinitely (connecting still times out)."""
+        if timeout is not None and timeout <= 0:
             raise LLMTimeout("no time left for the call")
         body = self.request_body(messages)
         t0 = time.time()
+        connect = 30.0 if timeout is None else min(30.0, timeout)
         try:
-            with httpx.Client(timeout=httpx.Timeout(timeout, connect=min(30.0, timeout))) as client:
+            with httpx.Client(timeout=httpx.Timeout(timeout, connect=connect)) as client:
                 r = client.post(self.url, json=body)
         except httpx.TimeoutException as e:
-            raise LLMTimeout(f"{self.url}: no response within {timeout:.0f}s ({type(e).__name__})") from e
+            limit = f"{connect:.0f}s (connect)" if isinstance(e, httpx.ConnectTimeout) else f"{timeout:.0f}s"
+            raise LLMTimeout(f"{self.url}: no response within {limit} ({type(e).__name__})") from e
         except httpx.TransportError as e:
             raise LLMError(f"{self.url}: connection error: {e!r}") from e
         latency = time.time() - t0

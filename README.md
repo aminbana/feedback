@@ -41,8 +41,8 @@ experiment folder. Any number can run in parallel, e.g. ~6 per vLLM server with
 
 | file | holds |
 |---|---|
-| `configs/model/*.yaml` | served model, host/port, `timeout_s` per LLM call (3600), chat-template kwargs (reasoning effort), sampling, vLLM serve args |
-| `configs/task/lcbpro_<feedback>.yaml` | one per feedback type: difficulty, index, feedback type, `prompt_template`, `run_timeout_s` (7200), feedback parameters, judging parameters |
+| `configs/model/*.yaml` | served model, host/port, `timeout_s` per LLM call (`none` = no limit, the default), chat-template kwargs (reasoning effort), sampling, vLLM serve args |
+| `configs/task/lcbpro_<feedback>.yaml` | one per feedback type: difficulty, index, feedback type, `prompt_template`, `run_timeout_s` (`none` = no limit, the default), feedback parameters, judging parameters |
 | `configs/task/lcbpro.yaml` | generic, no feedback type (`feedback: none`): only for single-step runs such as preset generation; rejected with `num_steps > 1` |
 | `configs/run/*.yaml` | `seed` (repetition id only; seeds nothing), `num_steps` (max generations **including** the first), `conversation` (history / fresh; `none` for single-step runs only), `history_max_chars`, `preset` |
 
@@ -73,8 +73,8 @@ With `num_steps: 1`, the step is simply recorded and done.txt is written. `summa
 
 A run **fails without done.txt** in these cases:
 
-- an LLM call exceeds `timeout_s`
-- the run exceeds `run_timeout_s`
+- an LLM call exceeds `timeout_s` (only when set; `none` disables the check)
+- the run exceeds `run_timeout_s` (only when set; `none` disables the check)
 - the server is unreachable or returns an error, including a prompt longer than the context window
 - SIGTERM or Ctrl-C
 

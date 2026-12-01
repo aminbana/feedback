@@ -20,12 +20,16 @@ Experiment directory layout (all files written as soon as they are ready):
     done.txt                 only when finished properly: solved, or the step budget was used up;
                              final_passed = latest step with code (0/N if none), plus last_step_status
     error.txt                traceback when the run failed (timeouts, LLM/server errors, ...): no done.txt
+
+Timeouts: model.timeout_s bounds each LLM call, task.run_timeout_s the whole run; none (the default)
+disables that check.
 """
 from __future__ import annotations
 
 import fcntl
 import json
 import logging
+import math
 import os
 import shutil
 import signal
@@ -75,18 +79,22 @@ class Runner:
         self.c = cfgs
         self.exp = cfgs.exp_dir
         self.start = time.time()
-        self.deadline = self.start + float(cfgs.task["run_timeout_s"])
+        run_timeout = cfgs.task["run_timeout_s"]                 # None = no run deadline
+        self.deadline = None if run_timeout is None else self.start + float(run_timeout)
         self.summary: dict = {}
 
     # ------------------------------------------------------------------ time
     def remaining(self) -> float:
-        return self.deadline - time.time()
+        """Seconds until the run deadline (inf when run_timeout_s is none)."""
+        return math.inf if self.deadline is None else self.deadline - time.time()
 
-    def call_timeout(self, per_call: float) -> float:
+    def call_timeout(self, per_call: float | None) -> float | None:
+        """Timeout for one LLM call: min(per_call, time left in the run); None = no limit at all."""
         left = self.remaining()
         if left <= 0:
             raise RunTimeout(f"run exceeded run_timeout_s={self.c.task['run_timeout_s']}")
-        return min(float(per_call), left)
+        t = left if per_call is None else min(float(per_call), left)
+        return None if math.isinf(t) else t
 
     # ------------------------------------------------------------------ entry
     def run(self) -> int:
@@ -133,7 +141,8 @@ class Runner:
         signal.signal(signal.SIGALRM, on_alarm)
         signal.signal(signal.SIGTERM, on_term)
         signal.signal(signal.SIGINT, on_term)
-        signal.setitimer(signal.ITIMER_REAL, max(1.0, self.remaining()))
+        if self.deadline is not None:
+            signal.setitimer(signal.ITIMER_REAL, max(1.0, self.remaining()))
         try:
             with tempfile.TemporaryDirectory(prefix=f"fbloop-{os.getpid()}-", dir=tmp_root()) as tmp:
                 reason = self.loop(Path(tmp))

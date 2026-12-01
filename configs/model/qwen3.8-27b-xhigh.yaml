@@ -5,7 +5,7 @@ served_model_name: Qwen3.8-27B    # one server is shared by all effort variants
 family: qwen3                     # thinking parser: gpt-oss (Harmony channels) | qwen3 (<think> tags)
 host: localhost
 port: 8002
-timeout_s: 3600                  # wall-clock budget per model call
+timeout_s: none                  # wall-clock budget per model call in seconds; none = no limit
 
 chat_template_kwargs:             # passed to the Qwen3.8 chat template
   enable_thinking: true
