@@ -33,20 +33,43 @@ needs_1983A = pytest.mark.skipif(not have_problem("1983A"), reason="run tools/pr
 
 class FakeVLLM:
     """Minimal /v1/chat/completions server. `script` is a list of answers (str) or callables
-    (request body -> str) consumed in order; `delay` seconds are slept before each reply."""
+    (request body -> str) consumed in order; `delay` seconds are slept before each reply.
+    GET /metrics reports `load` (requests of other clients) + the chat requests in progress as running."""
 
     def __init__(self):
         self.script, self.requests, self.delay = [], [], 0.0
+        self.load, self.active, self.lock = 0, 0, threading.Lock()
         fake = self
 
         class H(BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
 
+            def do_GET(self):
+                if self.path == "/metrics":
+                    data = (f'# HELP vllm:num_requests_running Number of requests running.\n'
+                            f'vllm:num_requests_running{{engine="0",model_name="Qwen3.8-27B"}} {float(fake.load + fake.active)}\n'
+                            f'vllm:num_requests_waiting{{engine="0",model_name="Qwen3.8-27B"}} 0.0\n').encode()
+                    ctype = "text/plain"
+                else:
+                    data = json.dumps({"object": "list", "data": [{"id": "Qwen3.8-27B"}]}).encode()
+                    ctype = "application/json"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 fake.requests.append(body)
-                time.sleep(fake.delay)
+                with fake.lock:
+                    fake.active += 1
+                try:
+                    time.sleep(fake.delay)
+                finally:
+                    with fake.lock:
+                        fake.active -= 1
                 item = fake.script.pop(0) if fake.script else "no more scripted answers"
                 content = item(body) if callable(item) else item
                 out = {"model": body["model"], "choices": [{"message": {"role": "assistant", "content": content,
