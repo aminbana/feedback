@@ -1,0 +1,17 @@
+{
+ "problem_id": "1993A",
+ "difficulty": "easy",
+ "index": 19,
+ "title": "A. Question Marks",
+ "link": "https://codeforces.com/problemset/problem/1993/A",
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "274335423",
+  "language": "C++20 (GCC 13-64)",
+  "local_tests_passed": 59,
+  "max_time_ms": 6
+ },
+ "hint": null
+}

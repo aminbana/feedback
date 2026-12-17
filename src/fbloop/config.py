@@ -32,7 +32,7 @@ MODEL_DEFAULTS = {
 TASK_DEFAULTS = {
     "task_path": None,
     "task": None,
-    "feedback": None,                  # detailed / compact / aggregate / llm_evaluator / self_reflection; none (or omitted) = single-step runs only
+    "feedback": None,                  # detailed / compact / aggregate / llm_evaluator / self_reflection / ground_truth; none (or omitted) = single-step runs only
     "prompt_template": "base",
     "evaluator_model": None,           # llm_evaluator only: a model config name/path; null = the agent's model
     "run_timeout_s": None,             # wall-clock budget of the whole run; none = no limit
@@ -175,6 +175,8 @@ def resolve(model_ref: str, task_ref: str, run_ref: str, overrides: list[str] | 
     allowed = set(TASK_DEFAULTS) | set(task_cls.DEFAULTS) | {k for c in FEEDBACKS.values() for k in c.DEFAULTS}
     check_keys(f"task config {task_src} (+ overrides)", task_yaml, allowed)
     task = deep_merge(deep_merge(deep_merge(TASK_DEFAULTS, task_cls.DEFAULTS), fb_cls.DEFAULTS), task_yaml)
+
+    fb_cls.check(task_cls, task)
 
     evaluator = None
     if fb_cls.uses_evaluator:

@@ -4,7 +4,8 @@ Judging mirrors the official judge (YanagiOrigami/LightCPVerifier) except where 
   compile  g++ -O2 -pipe -static -s -std=gnu++17
   limits   CPU = TL, wall = 2*TL, address space = stack = ML (real Codeforces TL/ML from the parquet,
            not the 2s/512m placeholder in the zips), times `tl_factor`
-  tests    1..n_cases from the zip config, ALL of them (the official judge stops at the first failure)
+  tests    1..n_cases from the zip config, ALL of them (the official judge stops at the first failure),
+           minus the few with a wrong expected output (bad_tests.yaml; skip_bad_tests: false keeps them)
   checker  testlib checker: checker <input> <output> <answer>; exit 0 = accepted
 """
 from __future__ import annotations
@@ -23,7 +24,9 @@ from fbloop.paths import data_root
 from fbloop.sandbox import make_sandbox
 from fbloop.tasks.base import (COMPILE_ERROR, JE, JUDGED, MLE, NO_CODE, OK, OLE, RE, TLE, WA, EvalResult, Task,
                                TestResult)
+from fbloop.tasks.lcbpro.bad_tests import good_cases
 from fbloop.tasks.lcbpro.extract import extract_longest_cpp_code
+from fbloop.tasks.lcbpro.ground_truth import read_hint
 from fbloop.tasks.lcbpro.prepare import compile_checker, lcb_root
 
 COMPILE = ["g++", "-O2", "-pipe", "-static", "-s", "-std=gnu++17"]
@@ -88,6 +91,7 @@ class LCBProTask(Task):
         "tl_factor": 1.0,          # multiplies the Codeforces time limit (judging only; the prompt shows the original)
         "judge_workers": 4,        # tests run in parallel within one run
         "sandbox": "noroot",
+        "skip_bad_tests": True,    # leave out the official tests with a wrong expected output (bad_tests.yaml)
     }
     DEFAULT_PATH = "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"
 
@@ -99,7 +103,7 @@ class LCBProTask(Task):
         if not (self.pdir / ".complete").exists():
             raise FileNotFoundError(f"test cases of {self.pid} missing: python tools/prepare_lcbpro.py --only {self.pid}")
         meta = json.loads((self.pdir / "meta.json").read_text())
-        self.cases: list[int] = meta["cases"]
+        self.cases: list[int] = good_cases(self.pid, meta["cases"]) if cfg["skip_bad_tests"] else meta["cases"]
         self.tl_ms = int(self.problem["time_limit_ms"])
         self.ml_mb = int(self.problem["memory_limit_mb"])
         self.sandbox = make_sandbox(cfg["sandbox"])
@@ -112,6 +116,10 @@ class LCBProTask(Task):
     @classmethod
     def path_fields(cls, cfg):
         return {"problem_id": get_problem(cfg["difficulty"], cfg["index"])["problem_id"]}
+
+    @classmethod
+    def ground_truth_hint(cls, cfg):
+        return read_hint(get_problem(cfg["difficulty"], cfg["index"]))
 
     def describe(self):
         p = self.problem

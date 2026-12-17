@@ -73,6 +73,10 @@ class EvalResult:
                    compile_log=compile_log, judge_s=d.get("judge_s", 0.0), notes=d.get("notes", []))
 
 
+class MissingHint(FileNotFoundError):
+    """The problem has no ground-truth hint: an error for a single run, a left-out problem for a sweep."""
+
+
 class Task(ABC):
     name: str = ""
     DEFAULTS: dict = {}          # task-specific config keys (merged under the task YAML)
@@ -86,6 +90,11 @@ class Task(ABC):
     def path_fields(cls, cfg: dict) -> dict:
         """Fields available to the task_path template (besides the task config's own scalars)."""
         return {}
+
+    @classmethod
+    def ground_truth_hint(cls, cfg: dict) -> str:
+        """Human-written hint for the configured problem (feedback type ground_truth); raises MissingHint if there is none."""
+        raise NotImplementedError(f"task {cls.name!r} has no ground-truth hints")
 
     @abstractmethod
     def describe(self) -> dict:

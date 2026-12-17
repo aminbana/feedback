@@ -1,0 +1,11 @@
+# Official LCB Pro tests with a wrong expected output; left out of judging unless task.skip_bad_tests=false.
+# Evidence: 3 independent accepted Codeforces submissions per problem give identical outputs and fail exactly these
+# tests. 1988D, 1988E, 2013F2, 2023E: the answer file belongs to another input. 2023F: single answers are too small
+# (9 of them brute-forced). Checked: problems 0-19 of each difficulty.
+revision: 5257736c0a4e30ba0949d41c56a257c323d9c600   # dataset revision these test ids refer to
+tests:
+  1988D: [26, 29, 35, 39, 45, 50, 55, 57]     # medium 3
+  1988E: [27, 28, 34, 35, 41]                 # medium 4
+  2013F2: [30, 31]                            # hard 5
+  2023E: [28, 36, 44, 46]                     # hard 9
+  2023F: [12, 14, 15, 17, 18, 19, 20]         # hard 10

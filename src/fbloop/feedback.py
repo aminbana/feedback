@@ -6,6 +6,7 @@ The code is always fully executed and recorded; feedback types differ only in wh
     aggregate        pass rate and verdict counts only
     llm_evaluator    a fresh-context LLM reviews problem + code (no execution results) and prescribes fixes
     self_reflection  no external information
+    ground_truth     the problem's human-written editorial (no execution results beyond "incorrect")
 
 Feedback is only built for steps that produced code: a no-code step is retried instead (see loop.py).
 All wording comes from the prompt file (prompts/<task>/<template>/prompts.py). To add a type: subclass
@@ -35,6 +36,11 @@ class Feedback:
 
     def __init__(self, cfg: dict, prompts: ModuleType, task: Task, evaluator: LLMClient | None = None):
         self.cfg, self.P, self.task, self.evaluator = cfg, prompts, task, evaluator
+
+    @classmethod
+    def check(cls, task_cls: type[Task], cfg: dict) -> None:
+        """Raise if this feedback cannot work for the configured problem. Called when the configs are resolved,
+        so before any LLM call."""
 
     def keep_outputs(self) -> int:
         """How many failed-test outputs the judge should keep for this feedback."""
@@ -191,6 +197,18 @@ class SelfReflectionFeedback(Feedback):
         return FeedbackOut(self.P.SELF_REFLECTION)
 
 
+class GroundTruthFeedback(Feedback):
+    """The same editorial at every step; a problem without one is rejected up front."""
+    name = "ground_truth"
+
+    @classmethod
+    def check(cls, task_cls, cfg):
+        task_cls.ground_truth_hint(cfg)
+
+    def build(self, code, result, timeout):
+        return FeedbackOut(self.P.GROUND_TRUTH.format(hint=self.task.ground_truth_hint(self.cfg)))
+
+
 class NoFeedback(Feedback):
     """No feedback type: only for single-step runs (num_steps: 1), e.g. generating shared presets.
     The config loader rejects it for num_steps > 1, so build() is never reached."""
@@ -201,7 +219,8 @@ class NoFeedback(Feedback):
 
 
 FEEDBACKS: dict[str, type[Feedback]] = {c.name: c for c in (
-    DetailedFeedback, CompactFeedback, AggregateFeedback, LLMEvaluatorFeedback, SelfReflectionFeedback, NoFeedback)}
+    DetailedFeedback, CompactFeedback, AggregateFeedback, LLMEvaluatorFeedback, SelfReflectionFeedback,
+    GroundTruthFeedback, NoFeedback)}
 
 
 def get_feedback_class(name: str) -> type[Feedback]:

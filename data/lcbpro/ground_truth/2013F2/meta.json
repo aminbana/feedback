@@ -1,0 +1,17 @@
+{
+ "problem_id": "2013F2",
+ "difficulty": "hard",
+ "index": 5,
+ "title": "F2. Game in Tree (Hard Version)",
+ "link": "https://codeforces.com/problemset/problem/2013/F2",
+ "hint": null,
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "282627314",
+  "language": "C++17 (GCC 7-32)",
+  "local_tests_passed": 48,
+  "max_time_ms": 111
+ }
+}

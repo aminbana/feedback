@@ -1,0 +1,16 @@
+# LiveCodeBench Pro -- ground truth: the human-written editorial of the problem (no execution results)
+# Needs data/lcbpro/ground_truth/<problem_id>/hint.md (tools/fetch_ground_truth.py); a missing hint is a hard error.
+task_path: "lcbpro/{difficulty}/{index}/{feedback_tag}/{prompt_template}"   # template; omit for this default
+
+task: lcbpro
+difficulty: easy        # easy | medium | hard
+index: 0                # 0-based within the difficulty, see data/lcbpro/index.csv
+feedback: ground_truth
+prompt_template: base   # prompts/lcbpro/<template>/prompts.py
+run_timeout_s: none     # wall-clock budget of the whole run (LLM calls + judging) in seconds, exceeded -> failure; none = no limit
+
+# judging
+tl_factor: 1.0          # multiplies the Codeforces time limit when judging
+judge_workers: 4        # tests executed in parallel within this run
+sandbox: noroot         # rlimits + Landlock + seccomp, no root needed
+skip_bad_tests: true    # leave out official tests with a wrong expected output (see bad_tests.yaml)

@@ -9,6 +9,7 @@ from conftest import (BAD_1983A, BSS_1983A, CE_1983A, GOOD_1983A, TLE_1983A, ans
 from fbloop.config import resolve
 from fbloop.loop import Runner
 from fbloop.prompts import load_prompts
+from fbloop.tasks.lcbpro.ground_truth import ground_truth_dir
 from fbloop.tasks.lcbpro.task import LCBProTask
 
 P = load_prompts("base", "lcbpro")
@@ -44,7 +45,8 @@ def run(tmp_path, fake, feedback, run_cfg="steps5_history", extra=()):
     return resolve("qwen3.8-27b-medium", f"lcbpro_{feedback}" if feedback else "lcbpro", run_cfg, ov)
 
 
-@pytest.mark.parametrize("feedback", ["detailed", "compact", "aggregate", "llm_evaluator", "self_reflection"])
+@pytest.mark.parametrize("feedback", ["detailed", "compact", "aggregate", "llm_evaluator", "self_reflection",
+                                      "ground_truth"])
 def test_loop_each_feedback(tmp_path, fake_llm, feedback):
     script = [answer(BAD_1983A)]
     if feedback == "llm_evaluator":
@@ -72,6 +74,10 @@ def test_loop_each_feedback(tmp_path, fake_llm, feedback):
         assert "#include" in fake_llm.requests[1]["messages"][0]["content"]
     if feedback == "self_reflection":
         assert fb == P.SELF_REFLECTION
+    if feedback == "ground_truth":     # the stored editorial, verbatim; never the reference solution
+        d = ground_truth_dir("1983A")
+        assert fb == "Your code is incorrect. Here is the editorial for this problem:\n\n" + (d / "hint.md").read_text().strip()
+        assert (d / "solution.cpp").read_text().strip() not in json.dumps(second_prompt)
     gen = (exp / "step_01" / "generation.txt").read_text()
     assert "INPUT: user" in gen and "REASONING" in gen and "thinking..." in gen
     # done.txt present -> a second invocation exits immediately without touching anything

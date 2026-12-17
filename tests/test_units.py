@@ -1,4 +1,8 @@
 """Fast tests that need neither the dataset nor an LLM."""
+import importlib.util
+import json
+from pathlib import Path
+
 import pytest
 
 from fbloop.config import parse_overrides, resolve
@@ -6,9 +10,14 @@ from fbloop.conversation import Round, build_messages
 from fbloop.feedback import AggregateFeedback, CompactFeedback
 from fbloop.prompts import load_prompts
 from fbloop.tasks.base import COMPILE_ERROR, JUDGED, EvalResult, TestResult
+from fbloop.tasks.lcbpro import ground_truth as gt
+from fbloop.tasks.lcbpro.bad_tests import good_cases
 from fbloop.tasks.lcbpro.extract import extract_longest_cpp_code
 
 P = load_prompts("base", "lcbpro")
+_spec = importlib.util.spec_from_file_location("rescore", Path(__file__).parents[1] / "tools" / "rescore.py")
+rescore = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rescore)
 
 
 # ---------------------------------------------------------------- config
@@ -63,6 +72,77 @@ def test_evaluator_config():
     assert c.task_path == "lcbpro/easy/0/llm_evaluator-qwen3.8-27b-xhigh/base"
     with pytest.raises(ValueError):
         resolve("qwen3.8-27b-medium", "lcbpro_detailed", "steps5_history", ["evaluator.port=8003"])
+
+
+# ---------------------------------------------------------------- bad tests
+def test_good_cases():
+    assert good_cases("2013F2", list(range(1, 51))) == [c for c in range(1, 51) if c not in (30, 31)]
+    assert good_cases("1983A", [1, 2, 3]) == [1, 2, 3]
+    with pytest.raises(RuntimeError, match="has no tests"):
+        good_cases("2013F2", [1, 2, 3])
+
+
+def make_run(root, seed, verdicts, steps=1, status="judged"):
+    exp = root / "lcbpro/hard/5/none/base/m/1/none" / str(seed)
+    (exp / "step_01").mkdir(parents=True)
+    tests = [TestResult(i, v, 1, 1, "", "", 1) for i, v in verdicts.items()]
+    r = EvalResult(status, sum(v == "OK" for v in verdicts.values()), 50, tests)
+    (exp / "step_01/eval.json").write_text(json.dumps(r.to_json()))
+    s = {"step": 1, "passed": r.passed, "total": 50, "pass_rate": 0, "verdicts": r.verdicts}
+    (exp / "summary.json").write_text(json.dumps({"finish_reason": "budget_exhausted", "steps": [s] * steps,
+        "num_steps": steps, "problem": {"problem_id": "2013F2", "n_tests": 50}, "final": {"passed": r.passed, "total": 50}}))
+    (exp / "done.txt").write_text(f"finish_reason: budget_exhausted\nsolved: False\nsteps: 1\nfinal_passed: {r.passed}/50\n")
+    (exp / "config.yaml").write_text("task: {feedback: none}\n")
+    return exp
+
+
+def test_rescore(tmp_path):
+    ok = {i: "OK" for i in range(1, 51)}
+    good = make_run(tmp_path, 0, {**ok, 30: "WA", 31: "WA"})
+    bad = make_run(tmp_path, 1, {**ok, 30: "WA", 7: "TLE"})
+    ce = make_run(tmp_path, 2, {}, status="compile_error")
+    multi = make_run(tmp_path, 3, {**ok, 30: "WA"}, steps=2)
+    old = json.loads((ce / "summary.json").read_text())              # the oldest runs have no "final"
+    del old["final"]
+    (ce / "summary.json").write_text(json.dumps(old))
+    before = {p: p.read_text() for p in tmp_path.rglob("*") if p.is_file()}
+    rescore.main(["--runs-root", str(tmp_path)])                    # preview writes nothing
+    assert before == {p: p.read_text() for p in tmp_path.rglob("*") if p.is_file()}
+    for _ in range(2):                                              # the second pass is a no-op
+        rescore.main(["--runs-root", str(tmp_path), "--apply"])
+        assert "solved: True" in (good / "done.txt").read_text() and "final_passed: 48/48" in (good / "done.txt").read_text()
+        assert json.loads((good / "summary.json").read_text())["finish_reason"] == "solved"
+        assert EvalResult.from_json(json.loads((good / "step_01/eval.json").read_text())).all_passed
+        assert "solved: False" in (bad / "done.txt").read_text() and "final_passed: 47/48" in (bad / "done.txt").read_text()
+        assert "final_passed: 0/48" in (ce / "done.txt").read_text()
+        assert (good / "before_rescore/eval.json").read_text() == before[good / "step_01/eval.json"]
+    assert all(p.read_text() == t for p, t in before.items() if multi in p.parents)
+
+
+# ---------------------------------------------------------------- ground truth
+def test_ground_truth_requires_hint(tmp_path, monkeypatch):
+    monkeypatch.setattr(gt, "ground_truth_dir", lambda pid: tmp_path / pid)
+    args = ("qwen3.8-27b-medium", "lcbpro_ground_truth", "steps5_fresh")
+    with pytest.raises(FileNotFoundError, match="no ground-truth hint for 1983A .*missing"):
+        resolve(*args)
+    with pytest.raises(FileNotFoundError):                     # also when selected by an override
+        resolve(args[0], "lcbpro_detailed", args[2], ["task.feedback=ground_truth"])
+    (tmp_path / "1983A").mkdir()
+    (tmp_path / "1983A" / "hint.md").write_text(" \n")
+    with pytest.raises(FileNotFoundError, match="empty"):
+        resolve(*args)
+    (tmp_path / "1983A" / "hint.md").write_text("Use {braces} and $a_i$.\n")
+    assert resolve(*args).task_path == "lcbpro/easy/0/ground_truth/base"
+    resolve(args[0], "lcbpro_detailed", args[2])               # other feedback types need no hint
+    assert gt.read_hint({"problem_id": "1983A"}) == "Use {braces} and $a_i$."
+
+
+def test_build_hint_prepends_referenced_editorial():
+    eds = {"2035G1": {"title": "Go (Easy)", "editorial": "E1"}, "2035G2": {"title": "Go (Hard)", "editorial": "E2"}}
+    assert gt.build_hint("2035G2", eds) == "## G1. Go (Easy)\n\nE1\n\n## G2. Go (Hard)\n\nE2"
+    assert gt.build_hint("2035G1", eds) == "E1" and gt.build_hint("1988A", eds) is None
+    with pytest.raises(RuntimeError):
+        gt.build_hint("2035G2", {"2035G2": eds["2035G2"]})
 
 
 # ---------------------------------------------------------------- extraction

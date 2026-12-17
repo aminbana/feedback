@@ -4,11 +4,12 @@ __pycache__/
 .pytest_cache/
 runs/
 *.deb
-# datasets / test cases / binaries live here; only the problem index is committed
+# datasets / test cases / binaries live here; only the problem index and the ground-truth hints/solutions are committed
 /data/*
 !/data/lcbpro/
 /data/lcbpro/*
 !/data/lcbpro/index.csv
+!/data/lcbpro/ground_truth/
 # other large or generated artifacts
 *.zip
 *.parquet

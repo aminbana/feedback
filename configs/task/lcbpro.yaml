@@ -14,3 +14,4 @@ run_timeout_s: none     # wall-clock budget of the whole run (LLM calls + judgin
 tl_factor: 1.0          # multiplies the Codeforces time limit when judging
 judge_workers: 4        # tests executed in parallel within this run
 sandbox: noroot         # rlimits + Landlock + seccomp, no root needed
+skip_bad_tests: true    # leave out official tests with a wrong expected output (see bad_tests.yaml)

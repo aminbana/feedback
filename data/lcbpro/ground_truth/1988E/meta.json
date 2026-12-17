@@ -1,0 +1,17 @@
+{
+ "problem_id": "1988E",
+ "difficulty": "medium",
+ "index": 4,
+ "title": "E. Range Minimum Sum",
+ "link": "https://codeforces.com/problemset/problem/1988/E",
+ "hint": null,
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "270686771",
+  "language": "C++20 (GCC 13-64)",
+  "local_tests_passed": 39,
+  "max_time_ms": 467
+ }
+}

@@ -89,8 +89,18 @@ In each case `summary.json` gets `status: failed` with a `finish_reason`, and `e
 | `aggregate` | `passed/total` plus verdict counts (e.g. `wrong answer: 30, time limit exceeded: 7`) |
 | `llm_evaluator` | prescriptive review by a fresh-context LLM that sees the problem and the code only. The reviewer model is `evaluator_model`, defaulting to the agent's model; override it with `evaluator.*` |
 | `self_reflection` | only a request to check and revise |
+| `ground_truth` | that its code is incorrect, plus the problem's human-written editorial (the same text every step, no execution results) |
 
 On a compile error, detailed and compact show the compiler output and aggregate says it failed to compile.
+
+**Ground truth.** `ground_truth` reads `data/lcbpro/ground_truth/<problem_id>/`, filled by `python tools/fetch_ground_truth.py`
+(first 20 problems per difficulty by default; `--difficulties`, `--indices`):
+
+- `hint.md`: the official Codeforces editorial from `open-r1/codeforces`, verbatim except `$$$` → `$`. If an editorial builds on the easy version's, that one is put in front. Missing editorials can be added by hand; reruns never overwrite existing files without `--force`.
+- `solution.cpp`: an accepted contestant submission that passes all local tests. Reference only, never shown to the agent.
+- `meta.json`: sources, and known gaps in the editorial.
+
+A problem without `hint.md` is a hard error for a single run, raised before any LLM call. `tools/sweep.py` leaves such problems out, logs which ones, and runs the rest.
 
 **Conversation styles.**
 
@@ -139,6 +149,7 @@ what the instruction says.
 - **Judging.** Mirrors the official judge (LightCPVerifier): `g++ -O2 -pipe -static -s -std=gnu++17`, CPU = TL, wall = 2×TL, address space = stack = ML, testlib checker (exit 0 = accepted).
   - The limits are the real Codeforces ones from the parquet, not the 2 s / 512 MB placeholder in the zips. `tl_factor` scales TL for judging only.
   - Tests are 1..n_cases as in the official config, but all of them run; the official judge stops at the first failure.
+- **Bad tests.** Some official tests have a wrong expected output, so correct code cannot pass them. Known cases are listed in [bad_tests.yaml](src/fbloop/tasks/lcbpro/bad_tests.yaml) (26 tests in medium 3, 4 and hard 5, 9, 10; only problems 0-19 of each difficulty were checked) and left out of judging and feedback. `task.skip_bad_tests=false` restores the official set. `python tools/rescore.py` applies the list to older single-step runs.
 - **Verdicts.** Peak RSS above ML, `bad_alloc`, or static data larger than ML give MLE. SIGXFSZ gives OLE.
 - **Sandbox** (`src/fbloop/sandbox/fbsandbox.c`, compiled on first use). It applies rlimits, then Landlock (only the solution binary is readable/executable; no other filesystem access, no TCP), then seccomp:
   - no fork, sockets, ptrace or io_uring

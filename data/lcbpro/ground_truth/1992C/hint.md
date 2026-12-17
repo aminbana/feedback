@@ -1,0 +1,1 @@
+For example, you can construct such a permutation: $n, n - 1, \ldots, k, m + 1, m + 2, \ldots, k - 1, 1, 2, \ldots, m$. It is easy to see that $\sum_{i=1}^n f(i)$ cannot be greater for any other permutation, and $\sum_{i=1}^n g(i)$ cannot be less for any other permutation, so our answer is optimal.

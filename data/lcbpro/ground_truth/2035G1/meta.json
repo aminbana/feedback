@@ -1,0 +1,25 @@
+{
+ "problem_id": "2035G1",
+ "difficulty": "hard",
+ "index": 17,
+ "title": "G1. Go Learn! (Easy Version)",
+ "link": "https://codeforces.com/problemset/problem/2035/G1",
+ "hint": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2035G1"
+  ],
+  "known_gaps": null
+ },
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "288361476",
+  "language": "C++20 (GCC 13-64)",
+  "local_tests_passed": 60,
+  "max_time_ms": 719
+ }
+}

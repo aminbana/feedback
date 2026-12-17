@@ -34,6 +34,7 @@ REVISE = {
     "aggregate": "Fix your code. " + _FORMAT,
     "llm_evaluator": "Revise your code accordingly. " + _FORMAT,
     "self_reflection": "Revise your code if needed. " + _FORMAT,
+    "ground_truth": "Fix your code. " + _FORMAT,
 }
 
 # ── Feedback bodies ──────────────────────────────────────────────────────────────────────────────
@@ -78,3 +79,6 @@ EVALUATOR = (
 
 # 5. self_reflection: no external information
 SELF_REFLECTION = "Check your code carefully for mistakes."
+
+# 6. ground_truth: the human-written editorial, the same at every step
+GROUND_TRUTH = "Your code is incorrect. Here is the editorial for this problem:\n\n{hint}"

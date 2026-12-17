@@ -1,0 +1,25 @@
+{
+ "problem_id": "1994F",
+ "difficulty": "medium",
+ "index": 15,
+ "title": "F. Stardew Valley",
+ "link": "https://codeforces.com/problemset/problem/1994/F",
+ "hint": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "1994F"
+  ],
+  "known_gaps": null
+ },
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "271231186",
+  "language": "C++17 (GCC 7-32)",
+  "local_tests_passed": 34,
+  "max_time_ms": 192
+ }
+}

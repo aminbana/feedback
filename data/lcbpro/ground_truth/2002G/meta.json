@@ -1,0 +1,17 @@
+{
+ "problem_id": "2002G",
+ "difficulty": "hard",
+ "index": 1,
+ "title": "G. Lattice Optimizing",
+ "link": "https://codeforces.com/problemset/problem/2002/G",
+ "solution": {
+  "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
+  "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",
+  "kind": "accepted contestant submission (not the authors' code)",
+  "submission_id": "275860156",
+  "language": "C++20 (GCC 13-64)",
+  "local_tests_passed": 60,
+  "max_time_ms": 2412
+ },
+ "hint": null
+}

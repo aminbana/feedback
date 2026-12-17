@@ -1,0 +1,10 @@
+We can binary search on the the value of the $k$th-smallest and maintain the number of subarrays with xor-pair less than the value. This way, we can find the $k$th-smallest value easily.
+In order to maintain the number of subarrays, we can use our popular xor data structure called trie.
+For a given binary searched value, we will traverse from left to right, putting in the values of the array in our trie with their highest corresponding indices.
+For a fixed index $i$, we would like to find the highest index $j<i$ such that the subarray from $[j,i]$ contains xor-pair less than the fixed upper bound. Then all subarrays with their left end between $[1,j]$ and right end fixed at $i$ will have xor-pair less than the value.
+Therefore, this becomes a sliding window where we want to maximize the value of the left end $j$ so that the number of subarrays for a fixed right end $i$ becomes as large as possible.
+To achieve this, we would maintain in our trie the following two things: - the current bit (on/off) - the maximum index which reached this bit in our trie
+Now when querying: - if both searched bit and current array index bit is $1$: take the max for left index from child "on" bit and go to child "off" bit - if both searched bit and current array index bit is $0$: just go to child "off" bit - if searched bit is $1$ and current array index bit is $0$: take the max for left index from child "off" bit and go to child "on" bit - if searched bit is $0$ and current array index bit is $1$: just go to child "on" bit
+This is done so that we can find the maximum left index for the given fixed right index at $i$. We follow binary searched value as closely as possible while traversing the trie to stay under the upper bound as well as maximize the left index.
+Finally, putting the values and corresponding index in the trie is trivial. Simply follow the trie and put in the corresponding bits the maximum index which can reach that bit.
+This way we can solve this problem in $O(n \log^2 n)$
