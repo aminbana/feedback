@@ -1,0 +1,12 @@
+# 16 generations (step 1 from a preset + up to 15 revisions), fresh conversation style.
+# Step 1 (code + evaluation) is copied from a step-1 run (--task lcbpro --run steps1), so all feedback
+# types share the same first attempt. The preset is a literal path: tools/sweep.py fills it per
+# problem/seed with --preset 'runs/lcbpro/{difficulty}/{index}/none/base/{model_path}/1/none/{seed}'.
+run_path: "{num_steps}/{conversation}_preset/{seed}"
+
+seed: 0
+num_steps: 16
+conversation: fresh
+history_max_chars: 400000
+preset: runs/lcbpro/easy/0/none/base/qwen3.8-27b-xhigh/1/none/0
+runs_root: runs

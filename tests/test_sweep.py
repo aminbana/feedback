@@ -36,9 +36,9 @@ def test_sweep_two_servers(tmp_path):
 
 def _sweeper_module():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("sweep_step1", ROOT / "tools" / "sweep_step1.py")
+    spec = importlib.util.spec_from_file_location("sweep", ROOT / "tools" / "sweep.py")
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["sweep_step1"] = mod                   # dataclasses look the module up there
+    sys.modules["sweep"] = mod                   # dataclasses look the module up there
     spec.loader.exec_module(mod)
     return mod
 
@@ -72,5 +72,59 @@ def test_sweep_max_load_waits_for_capacity(tmp_path):
         assert p.returncode == 0, out
         assert len(a.requests) == 2
         assert len(list(tmp_path.glob("runs/lcbpro/easy/0/none/base/qwen3.8-27b-medium/1/none/*/done.txt"))) == 2
+    finally:
+        a.close()
+
+
+def test_sweep_feedbacks_with_presets(tmp_path):
+    """--feedbacks + --preset: step 1 comes from the matching step-1 run; pairs without a finished preset are left out."""
+    a = FakeVLLM()
+    try:
+        a.script = [answer(GOOD_1983A)] * 20          # 1983A (easy/0) solved; 1983B (easy/1) never solved
+        base = [sys.executable, str(ROOT / "tools" / "sweep.py"), "--model", "qwen3.8-27b-medium",
+                "--difficulties", "easy", "--indices", "0-1", "--ports", str(a.port), "--per-port", "2",
+                "--stagger", "0", "--set", f"run.runs_root={tmp_path}/runs"]
+        r = subprocess.run(base + ["--task", "lcbpro", "--run", "steps1", "--seeds", "0", "--name", "s1"],
+                           capture_output=True, text=True, timeout=600)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert len(a.requests) == 2
+        preset = f"{tmp_path}/runs/lcbpro/{{difficulty}}/{{index}}/none/base/{{model_path}}/1/none/{{seed}}"
+        cmd = base + ["--feedbacks", "compact", "--run", "steps16_fresh_preset", "--seeds", "0-1", "--order", "seed",
+                      "--preset", preset, "--name", "seq", "--set", f"run.runs_root={tmp_path}/runs", "run.num_steps=3"]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "2 jobs left out: preset has no done.txt" in r.stdout      # seed 1 has no step-1 runs
+        assert "1 jobs have a solved preset" in r.stdout                  # easy/0 runs offline
+        out = tmp_path / "runs/lcbpro/easy/{}/compact/base/qwen3.8-27b-medium/3/fresh_preset/0"
+        s0 = json.loads((Path(str(out).format(0)) / "summary.json").read_text())
+        s1 = json.loads((Path(str(out).format(1)) / "summary.json").read_text())
+        assert s0["finish_reason"] == "solved" and [s["source"] for s in s0["steps"]] == ["preset"]
+        assert s1["finish_reason"] == "budget_exhausted"
+        assert [s["source"] for s in s1["steps"]] == ["preset", "generated", "generated"]
+        assert len(a.requests) == 2 + 2                # only easy/1 generates (steps 2 and 3)
+        names = {json.loads(l)["job"] for l in (tmp_path / "runs/_sweeps/seq/jobs.jsonl").read_text().splitlines()}
+        assert names == {"compact_easy_0_s0", "compact_easy_1_s0"}
+    finally:
+        a.close()
+
+
+def test_sweep_leaves_out_problems_without_hint(tmp_path):
+    """ground_truth: problems without a hint are left out and listed; the others run."""
+    hints = ROOT / "data/lcbpro/ground_truth"
+    if not (hints / "1983A/hint.md").exists() or (hints / "1988A/hint.md").exists():
+        pytest.skip("needs a hint for easy/0 and none for easy/4")
+    a = FakeVLLM()
+    try:
+        a.script = [answer(GOOD_1983A)] * 5
+        base = [sys.executable, str(ROOT / "tools" / "sweep.py"), "--model", "qwen3.8-27b-medium",
+                "--feedbacks", "ground_truth", "--run", "steps5_fresh", "--difficulties", "easy", "--seeds", "0-1",
+                "--ports", str(a.port), "--per-port", "2", "--stagger", "0", "--set", f"run.runs_root={tmp_path}/runs"]
+        r = subprocess.run(base + ["--indices", "0,4", "--name", "gt"], capture_output=True, text=True, timeout=600)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "2 jobs left out: no ground-truth hint for 1 problems: easy/4" in r.stdout
+        assert len(list(tmp_path.glob("runs/lcbpro/easy/0/ground_truth/**/done.txt"))) == 2 and len(a.requests) == 2
+        assert not (tmp_path / "runs/lcbpro/easy/4").exists()
+        r = subprocess.run(base + ["--indices", "4", "--name", "none"], capture_output=True, text=True, timeout=60)
+        assert r.returncode != 0 and "2 because their problem has no ground-truth hint" in r.stderr
     finally:
         a.close()
