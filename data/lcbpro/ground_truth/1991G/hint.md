@@ -1,7 +1,3 @@
-Hint 1
-Perform horizontal operations only on the leftmost $k$ columns and vertical operations only on the topmost $k$ rows.
-Hint 2
-Prioritize operations that will lead to a reset.
 Solution
 Here is a strategy to ensure you can perform operations infinitely:
 1. Perform horizontal operations only on the leftmost $k$ columns and vertical operations only on the topmost $k$ rows.

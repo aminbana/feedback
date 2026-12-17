@@ -1,5 +1,3 @@
-Hint 1
-Consider $b_{i - 1} | b_i$.
 Solution
 Let's construct an array $a$ using the formula $a_i = b_{i - 1} | b_i$ (assuming $b_0$ and $b_n$ are $0$). We then verify the condition $b_i = a_i \& a_{i + 1}$ for $1 \le i < n$. If any condition fails, then such an array $a$ does not exist.
 Explanation

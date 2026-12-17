@@ -137,6 +137,12 @@ def test_ground_truth_requires_hint(tmp_path, monkeypatch):
     assert gt.read_hint({"problem_id": "1983A"}) == "Use {braces} and $a_i$."
 
 
+def test_drop_hints():
+    assert gt.drop_hints("Hint 1\nparity\nHint 2\nrange\nSolution\nDo it.\nProof\nP") == "Solution\nDo it.\nProof\nP"
+    for text in ("Hint 1\nparity\nHint 2\nrange", "Read the hints.\nSolution by DP", "Just do it."):
+        assert gt.drop_hints(text) == text                     # hints only, or no hint sections: unchanged
+
+
 def test_build_hint_prepends_referenced_editorial():
     eds = {"2035G1": {"title": "Go (Easy)", "editorial": "E1"}, "2035G2": {"title": "Go (Hard)", "editorial": "E2"}}
     assert gt.build_hint("2035G2", eds) == "## G1. Go (Easy)\n\nE1\n\n## G2. Go (Hard)\n\nE2"

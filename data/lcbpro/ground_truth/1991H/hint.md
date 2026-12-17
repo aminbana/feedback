@@ -1,13 +1,3 @@
-Hint 1
-Consider which pairs of numbers an odd number can be split into. What about an even number?
-Hint 2
-Consider a simplified version of the game with only two piles of stones, where the first pile contains $x$ stones, and the second pile contains one stone. Determine all winning positions for this game configuration.
-Hint 3
-For the simplified version of the game, given that we have calculated the odd x which are losing positions, we can quickly determine the winning positions for even x using Fast Fourier Transform or bitset operations.
-Hint 4
-We can determine the winner of most games by considering how many $a_i$ are in winning positions and whether $n$ is odd or even.
-Hint 5
-For games where we currently cannot determine the winner, we can use the number of $a_i$ that can be split into two winning positions to determine the final winner.
 Solution
 Let's analyze this problem from simple to complex scenarios.
 First, let's consider how to split a single number $x$:

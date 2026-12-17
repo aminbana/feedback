@@ -1,5 +1,3 @@
-Hint 1
-We can use only $4$ colors for all $n$.
 Solution
 For $n \ge 6$, the minimum number of colors is always $4$.
 Proof

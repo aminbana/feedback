@@ -1,5 +1,3 @@
-Hint 1
-Consider the parity of the position.
 Solution
 The answer is the maximum value of the elements at odd indices.
 Proof

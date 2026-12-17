@@ -11,12 +11,13 @@ Layout: data/lcbpro/ground_truth/<problem_id>/
 
 Sources (public, CC-BY-4.0, pinned revisions): open-r1/codeforces (official editorials scraped from Codeforces)
 and open-r1/codeforces-submissions. The editorial text is verbatim except for the math delimiter ($$$ -> $, as in
-the statements). Nothing is written or completed by a model. Existing files are kept unless --force is given.
+the statements) and "Hint N" sections, which are dropped when a "Solution" section follows them. Nothing is written or completed by a model. Existing files are kept unless --force is given.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -73,7 +74,7 @@ def fetch_editorials(pids: set[str]) -> dict[str, dict]:
         for r in _parquet(fs, EDITORIALS_REPO, EDITORIALS_REV, name).read(columns=["id", "title", "editorial"]).to_pylist():
             pid = r["id"].replace("/", "")
             if pid in pids and (r["editorial"] or "").strip():
-                out[pid] = {"title": r["title"], "editorial": r["editorial"].strip().replace("$$$", "$")}
+                out[pid] = {"title": r["title"], "editorial": drop_hints(r["editorial"].strip().replace("$$$", "$"))}
     return out
 
 
@@ -106,6 +107,11 @@ def fetch_submissions(pids: set[str], rev: str) -> dict[str, list[dict]]:
 
 
 # -------------------------------------------------------------------- build
+def drop_hints(text: str) -> str:
+    """Remove the "Hint N" sections that precede a "Solution" section; without a solution the hints are kept."""
+    return re.sub(r"^Hint(?: \d+)?[ \t]*\n.*?(?=^Solution[ \t]*$)", "", text, flags=re.M | re.S)
+
+
 def build_hint(pid: str, editorials: dict[str, dict]) -> str | None:
     if pid not in editorials:
         return None
