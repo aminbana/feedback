@@ -11,6 +11,7 @@ from fbloop.feedback import AggregateFeedback, CompactFeedback
 from fbloop.prompts import load_prompts
 from fbloop.tasks.base import COMPILE_ERROR, JUDGED, EvalResult, TestResult
 from fbloop.tasks.lcbpro import ground_truth as gt
+from fbloop.tasks.lcbpro.editorial_page import parse_page
 from fbloop.tasks.lcbpro.bad_tests import good_cases
 from fbloop.tasks.lcbpro.extract import extract_longest_cpp_code
 
@@ -141,6 +142,49 @@ def test_drop_hints():
     assert gt.drop_hints("Hint 1\nparity\nHint 2\nrange\nSolution\nDo it.\nProof\nP") == "Solution\nDo it.\nProof\nP"
     for text in ("Hint 1\nparity\nHint 2\nrange", "Read the hints.\nSolution by DP", "Just do it."):
         assert gt.drop_hints(text) == text                     # hints only, or no hint sections: unchanged
+
+
+def test_parse_saved_editorial_page():
+    def spoiler(title, body):
+        return f'<div class="spoiler"><b class="spoiler-title">{title}</b><div class="spoiler-content">{body}</div></div>'
+    math = ('<span class="MathJax_Preview"></span><span class="MathJax"><nobr><span>n2</span></nobr></span>'
+            '<script type="math/tex" id="m">a \\lt n^2</script>')
+    link = '<p><a href="https://codeforces.com/contest/{0}/problem/{1}">{0}{1} - Some Title</a></p>'
+    page = ('<a href="/contest/9/problem/Z">9Z - menu</a><div class="ttypography"><p>Intro</p>'
+            + link.format(1, "A") + "<p>Author: someone</p><p>First Blood: x at 00:01</p>" + spoiler("Hint 1", "<p>secret</p>")
+            + spoiler("Solution", f"<p>If {math}, stop &amp; go.</p><ul><li><p>x</p></li><li>y</li></ul><p>See 1B too.</p>"
+                      + spoiler("Why?", "<p>Because.</p>"))
+            + spoiler("Rate the Problem", "<p>Good: 3</p>")
+            + spoiler("Code (C++)", "<pre><code>int main(){}</code></pre>")
+            + link.format(1, "B2") + spoiler("Hint 1", "<p>only a hint</p>") + spoiler("Implementation", "<pre>x</pre>")
+            + '</div><div class="ttypography"><p>a comment</p></div>')
+    texts, warnings = parse_page(page)
+    assert {pid: t["title"] for pid, t in texts.items()} == {"1A": "Some Title", "1B2": "Some Title"}
+    assert {pid: t["editorial"] for pid, t in texts.items()} == {"1A": "Solution\nIf $a \\lt n^2$, stop & go.\n• x\n• y\nSee 1B too.\nWhy?\nBecause.",
+                     "1B2": "Hint 1\nonly a hint"}
+    assert warnings == []
+    texts, warnings = parse_page('<div class="ttypography">' + link.format(1, "A") + '<p>Tutorial is loading...</p><img src="a.png"></div>')
+    assert len(warnings) == 2
+    # "A, B" headings share the text; remarks outside the solution and placeholders are left out
+    page = ('<div class="ttypography">' + link.format(1, "A")[:-4] + ", " + link.format(1, "B")[3:] + "<p>Sorry for the limits.</p>"
+            + spoiler("Solution", "<ul><li><ul><li>x</li></ul></li></ul>") + link.format(1, "C") + "<p>TBA</p></div>")
+    texts, warnings = parse_page(page)
+    assert {pid: t["editorial"] for pid, t in texts.items()} == {"1A": "Solution\n• x", "1B": "Solution\n• x", "1C": ""}
+    assert len(warnings) == 2 and all("Sorry for the limits." in w for w in warnings)
+    page = '<!-- saved from url=(0039)https://codeforces.com/topic/7/en2 --><a href="/topic/7/en20">x</a><a href="/topic/8/en30">y</a>'
+    assert parse_page(page)[1] == ["outdated page: revision 2 of 20; save https://codeforces.com/topic/7/en20"]
+    # hints (and their answers) stay only if the solution refers to them
+    hints = spoiler("Hint 1", "<p>h</p>") + spoiler("Answer to Hint 1", "<p>a</p>")
+    for solution, want in (("(Read the hints.) DP.", "Hint 1\nh\nAnswer to Hint 1\na\nSolution\n(Read the hints.) DP."),
+                           ("DP.", "Solution\nDP.")):
+        page = '<div class="ttypography">' + link.format(1, "A") + hints + spoiler("Solution", f"<p>{solution}</p>") + "</div>"
+        assert parse_page(page)[0]["1A"]["editorial"] == want
+    # a "Solution" that is just a code block is code, so the text (or else the hints) is kept; code amid text is reported
+    code = spoiler("Solution (x)", "<pre>int main() {\n}</pre>")
+    for body, want, n in ((spoiler("Tutorial", "<p>DP.</p>") + code, "Tutorial\nDP.", 0), (code, "Hint 1\nh\nAnswer to Hint 1\na", 0),
+                          (spoiler("Solution", "<p>So:</p><pre>a\n  b</pre>"), "Solution\nSo:\na\n  b", 1)):
+        texts, warnings = parse_page('<div class="ttypography">' + link.format(1, "A") + hints + body + "</div>")
+        assert texts["1A"]["editorial"] == want and len(warnings) == n
 
 
 def test_build_hint_prepends_referenced_editorial():

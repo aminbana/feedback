@@ -13,5 +13,13 @@
   "local_tests_passed": 60,
   "max_time_ms": 2412
  },
- "hint": null
+ "hint": {
+  "source": "https://codeforces.com/topic/133195/en20",
+  "saved_page": "EPIC Institute of Technology Round August 2024 (Div. 1 + Div. 2) Editorial - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2002G"
+  ],
+  "known_gaps": null
+ }
 }

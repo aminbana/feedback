@@ -4,7 +4,16 @@
  "index": 5,
  "title": "F2. Game in Tree (Hard Version)",
  "link": "https://codeforces.com/problemset/problem/2013/F2",
- "hint": null,
+ "hint": {
+  "source": "https://codeforces.com/blog/entry/134170",
+  "saved_page": "Codeforces Round 973 (Div. 2) Editorial - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2013F1",
+   "2013F2"
+  ],
+  "known_gaps": null
+ },
  "solution": {
   "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
   "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",

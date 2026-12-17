@@ -13,5 +13,13 @@
   "local_tests_passed": 60,
   "max_time_ms": 820
  },
- "hint": null
+ "hint": {
+  "source": "https://codeforces.com/blog/entry/135218",
+  "saved_page": "Codeforces Round 979 Editorial - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2030G2"
+  ],
+  "known_gaps": null
+ }
 }

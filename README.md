@@ -96,7 +96,7 @@ On a compile error, detailed and compact show the compiler output and aggregate 
 **Ground truth.** `ground_truth` reads `data/lcbpro/ground_truth/<problem_id>/`, filled by `python tools/fetch_ground_truth.py`
 (first 20 problems per difficulty by default; `--difficulties`, `--indices`):
 
-- `hint.md`: the official Codeforces editorial from `open-r1/codeforces`, verbatim except `$$$` → `$` and that "Hint N" sections are dropped when a solution section follows them. If an editorial builds on the easy version's, that one is put in front. Missing editorials can be added by hand; reruns never overwrite existing files without `--force`.
+- `hint.md`: the official Codeforces editorial from `open-r1/codeforces`, verbatim except `$$$` → `$` and that "Hint N" sections are dropped when a solution section follows them (kept if that solution says to read the hints). If an editorial builds on the easy version's, that one is put in front. Missing editorials can be added from saved Codeforces pages (put the HTML in `data/lcbpro/editorial_pages/` and run `python tools/import_editorial_page.py`) or by hand; reruns never overwrite existing files without `--force`. Exception: 1990A–D (easy 7–10) only have a video editorial, so their text was written by Claude, not a human; `hint.kind` in `meta.json` says so. A program written from each text passes all local tests.
 - `solution.cpp`: an accepted contestant submission that passes all local tests. Reference only, never shown to the agent.
 - `meta.json`: sources, and known gaps in the editorial.
 

@@ -13,5 +13,13 @@
   "local_tests_passed": 56,
   "max_time_ms": 2424
  },
- "hint": null
+ "hint": {
+  "source": "https://codeforces.com/blog/entry/133516",
+  "saved_page": "Refact.ai Match 1 (Codeforces Round 985) Editorial - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2029H"
+  ],
+  "known_gaps": null
+ }
 }

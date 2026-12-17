@@ -4,7 +4,15 @@
  "index": 4,
  "title": "E. Range Minimum Sum",
  "link": "https://codeforces.com/problemset/problem/1988/E",
- "hint": null,
+ "hint": {
+  "source": "https://codeforces.com/topic/132193/en21",
+  "saved_page": "Editorial of Codeforces Round 958 (Div. 2) - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "1988E"
+  ],
+  "known_gaps": null
+ },
  "solution": {
   "source": "https://huggingface.co/datasets/open-r1/codeforces-submissions",
   "revision": "07e7bf31f284b0e90e02dfc7ab675d5821e1c068",

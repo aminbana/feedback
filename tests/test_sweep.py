@@ -7,6 +7,9 @@ from pathlib import Path
 from conftest import GOOD_1983A, FakeVLLM, answer, have_problem
 import pytest
 
+from fbloop.tasks.lcbpro.ground_truth import ground_truth_dir
+from fbloop.tasks.lcbpro.task import load_problems
+
 ROOT = Path(__file__).resolve().parent.parent
 pytestmark = pytest.mark.skipif(not (have_problem("1983A") and have_problem("1983B")),
                                 reason="needs 1983A and 1983B")
@@ -110,21 +113,23 @@ def test_sweep_feedbacks_with_presets(tmp_path):
 
 def test_sweep_leaves_out_problems_without_hint(tmp_path):
     """ground_truth: problems without a hint are left out and listed; the others run."""
-    hints = ROOT / "data/lcbpro/ground_truth"
-    if not (hints / "1983A/hint.md").exists() or (hints / "1988A/hint.md").exists():
-        pytest.skip("needs a hint for easy/0 and none for easy/4")
+    has_hint = {i: (ground_truth_dir(p["problem_id"]) / "hint.md").exists()
+                for (d, i), p in load_problems().items() if d == "easy"}
+    none = next((i for i, h in sorted(has_hint.items()) if not h), None)      # any problem without a hint
+    if not has_hint[0] or none is None:
+        pytest.skip("needs a hint for easy/0 and an easy problem without one")
     a = FakeVLLM()
     try:
         a.script = [answer(GOOD_1983A)] * 5
         base = [sys.executable, str(ROOT / "tools" / "sweep.py"), "--model", "qwen3.8-27b-medium",
                 "--feedbacks", "ground_truth", "--run", "steps5_fresh", "--difficulties", "easy", "--seeds", "0-1",
                 "--ports", str(a.port), "--per-port", "2", "--stagger", "0", "--set", f"run.runs_root={tmp_path}/runs"]
-        r = subprocess.run(base + ["--indices", "0,4", "--name", "gt"], capture_output=True, text=True, timeout=600)
+        r = subprocess.run(base + ["--indices", f"0,{none}", "--name", "gt"], capture_output=True, text=True, timeout=600)
         assert r.returncode == 0, r.stdout + r.stderr
-        assert "2 jobs left out: no ground-truth hint for 1 problems: easy/4" in r.stdout
+        assert f"2 jobs left out: no ground-truth hint for 1 problems: easy/{none}" in r.stdout
         assert len(list(tmp_path.glob("runs/lcbpro/easy/0/ground_truth/**/done.txt"))) == 2 and len(a.requests) == 2
-        assert not (tmp_path / "runs/lcbpro/easy/4").exists()
-        r = subprocess.run(base + ["--indices", "4", "--name", "none"], capture_output=True, text=True, timeout=60)
+        assert not (tmp_path / f"runs/lcbpro/easy/{none}").exists()
+        r = subprocess.run(base + ["--indices", str(none), "--name", "none"], capture_output=True, text=True, timeout=60)
         assert r.returncode != 0 and "2 because their problem has no ground-truth hint" in r.stderr
     finally:
         a.close()

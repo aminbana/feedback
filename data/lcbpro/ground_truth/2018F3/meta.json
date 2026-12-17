@@ -13,5 +13,13 @@
   "local_tests_passed": 60,
   "max_time_ms": 119
  },
- "hint": null
+ "hint": {
+  "source": "https://codeforces.com/topic/135046/en9",
+  "saved_page": "Editorial of Codeforces Round 975 (Div. 1, Div. 2) - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "2018F3"
+  ],
+  "known_gaps": null
+ }
 }

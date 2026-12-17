@@ -5,13 +5,16 @@
 
 Layout: data/lcbpro/ground_truth/<problem_id>/
     hint.md        the editorial, exactly as the agent sees it (feedback type ground_truth); absent = not found,
-                   and ground_truth runs of that problem are rejected. Editorials can be added by hand.
+                   and ground_truth runs of that problem are rejected. More can be
+                   added from saved pages (tools/import_editorial_page.py) or by hand.
     solution.cpp   an accepted contestant submission that passes all local tests (reference only, never shown)
     meta.json      where both came from, plus known gaps in the editorial
 
 Sources (public, CC-BY-4.0, pinned revisions): open-r1/codeforces (official editorials scraped from Codeforces)
 and open-r1/codeforces-submissions. The editorial text is verbatim except for the math delimiter ($$$ -> $, as in
-the statements) and "Hint N" sections, which are dropped when a "Solution" section follows them. Nothing is written or completed by a model. Existing files are kept unless --force is given.
+the statements) and "Hint N" sections, which are dropped when a "Solution" section follows them. This script never writes or
+completes text with a model; the exceptions, 1990A-D (official editorial is a video), were written by Claude on request
+and are marked as such in meta.json (hint.kind). Existing files are kept unless --force is given.
 """
 from __future__ import annotations
 
@@ -30,7 +33,8 @@ EDITORIALS_REV = "fbe3f6e903ee854eec2e69e9d96d0306cde59baf"
 SUBMISSIONS_REPO = "open-r1/codeforces-submissions"
 
 # Editorials that start from another problem's editorial: that one is put in front, each under its own heading.
-BUILDS_ON = {"2027E2": "2027E1", "2035G2": "2035G1"}
+BUILDS_ON = {"1993F2": "1993F1", "1995E2": "1995E1", "2013F2": "2013F1",
+             "2027E2": "2027E1", "2035G2": "2035G1"}
 # Editorials that refer to text the source does not contain (recorded in meta.json, not filled in).
 GAPS = {
     "1994E": "refers to hints ('see hints') that are missing from the source",

@@ -13,5 +13,14 @@
   "local_tests_passed": 57,
   "max_time_ms": 127
  },
- "hint": null
+ "hint": {
+  "source": "https://codeforces.com/blog/entry/131851",
+  "saved_page": "Codeforces Round 961 (Div. 2) Editorial - Codeforces.html",
+  "kind": "official Codeforces editorial",
+  "problems": [
+   "1995E1",
+   "1995E2"
+  ],
+  "known_gaps": null
+ }
 }

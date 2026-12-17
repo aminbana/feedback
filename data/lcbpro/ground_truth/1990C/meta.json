@@ -13,5 +13,13 @@
   "local_tests_passed": 60,
   "max_time_ms": 96
  },
- "hint": null
+ "hint": {
+  "source": null,
+  "kind": "written by Claude Opus 5.5 at the user's request (no official text editorial, only a video); NOT human-written",
+  "verified": "a program written from this text passes all 60 local tests and agrees with brute force on small inputs",
+  "problems": [
+   "1990C"
+  ],
+  "known_gaps": null
+ }
 }
